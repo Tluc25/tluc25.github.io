@@ -65,7 +65,7 @@
       // Cấu hình Trợ lý AI TanLuc
       AI_CHAT: {
         greeting: 'Chào bạn! Mình là TanLuc — trợ lý ôn thi của Tluc25. Bạn cần tìm tài liệu, làm bài Azota hay hỏi bài cứ nhắn mình nhé 😊',
-        maxChars: 500,
+        maxChars: 1000,
         maxHistory: 10,
         maxPerHour: 20,
         quickPrompts: [
@@ -1536,12 +1536,12 @@
 
     <form id="aiChatForm" class="ai-input-area">
       <div class="ai-input-row">
-        <input type="text" id="aiChatInput" class="ai-input" placeholder="Hỏi TanLuc về tài liệu hoặc bài học..." maxlength="500" autocomplete="off" />
+        <input type="text" id="aiChatInput" class="ai-input" placeholder="Hỏi TanLuc về tài liệu hoặc bài học..." maxlength="1000" autocomplete="off" />
         <button type="submit" id="aiSendBtn" class="ai-send-btn">Gửi</button>
       </div>
       <div class="ai-foot-meta">
         <span id="aiRateInfo">Còn 20/20 lượt trong giờ</span>
-        <span id="aiCharCount">0/500</span>
+        <span id="aiCharCount">0/1000</span>
       </div>
     </form>
   </aside>
