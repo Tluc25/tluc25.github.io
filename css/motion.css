@@ -1,0 +1,613 @@
+/* =========================================================
+   TLUC25 MOTION & CREATIVE UI LAYER (css/motion.css)
+   Phong cách Creative Developer: #0a0a0a + nhấn xanh dương
+   Chỉ animate transform & opacity để giữ ổn định 60fps
+   ========================================================= */
+
+/* ---------- 1. TINH CHỈNH TÔNG TỐI (#0a0a0a + XANH DƯƠNG) ---------- */
+[data-theme="dark"] {
+  --bg-app: #0a0a0a;
+  --bg-surface: #111115;
+  --bg-subtle: #181920;
+  --bg-hover: #22242f;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #8b95a7;
+  --border-color: rgba(148, 163, 184, 0.13);
+  --border-strong: rgba(148, 163, 184, 0.24);
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+  --primary-text: #60a5fa;
+  --primary-soft: rgba(37, 99, 235, 0.18);
+  --primary-gradient: linear-gradient(135deg, #2563eb 0%, #38bdf8 100%);
+}
+
+/* Tắt scroll-behavior mặc định khi Lenis đang quản lý cuộn mượt */
+html.lenis,
+html.lenis body {
+  height: auto;
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ---------- 2. PRELOADER (< 1.4s) ---------- */
+.fx-preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 10020;
+  background: #0a0a0a;
+  color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  overflow: hidden;
+  will-change: transform, clip-path;
+}
+.fx-preloader::before {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.28) 0%, transparent 68%);
+  filter: blur(24px);
+  pointer-events: none;
+}
+.fx-preloader-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.fx-preloader-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+  transform: translateY(14px);
+}
+.fx-preloader-brand svg {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  box-shadow: 0 0 28px rgba(37, 99, 235, 0.45);
+}
+.fx-preloader-name {
+  font-family: var(--font-ui);
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+.fx-preloader-name span {
+  color: #38bdf8;
+}
+.fx-preloader-bar {
+  width: 196px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.fx-preloader-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #2563eb, #38bdf8);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+.fx-preloader-percent {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #93c5fd;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 3. THANH TIẾN ĐỘ CUỘN & LỚP NHIỄU (NOISE / GRAIN) ---------- */
+.fx-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: 210;
+  pointer-events: none;
+  background: transparent;
+}
+.fx-scroll-progress-bar {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #2563eb 0%, #38bdf8 65%, #818cf8 100%);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+/* Hạt nhiễu điện ảnh siêu nhẹ phủ toàn trang */
+.fx-noise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 180;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+}
+[data-theme="dark"] .fx-noise-overlay {
+  opacity: 0.045;
+}
+
+/* ---------- 4. MÀN CHE CHUYỂN ROUTE HASH (KHÔNG NHÁY TRẮNG) ---------- */
+.fx-route-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 220;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(10, 10, 14, 0.94) 0%, rgba(15, 23, 42, 0.96) 100%);
+  transform: scaleY(0);
+  transform-origin: bottom center;
+  will-change: transform;
+}
+.fx-route-curtain::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #38bdf8, #2563eb, transparent);
+}
+
+/* ---------- 5. CON TRỎ CHUỘT TÙY BIẾN (CHỈ TRÊN DESKTOP) ---------- */
+html.fx-cursor-active,
+html.fx-cursor-active a,
+html.fx-cursor-active button,
+html.fx-cursor-active .progress-card,
+html.fx-cursor-active .dropzone {
+  cursor: none !important;
+}
+html.fx-cursor-active input,
+html.fx-cursor-active textarea,
+html.fx-cursor-active select {
+  cursor: text !important;
+}
+
+.fx-cursor-dot,
+.fx-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10050;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 200ms ease;
+}
+.fx-cursor-dot {
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.85);
+}
+.fx-cursor-ring {
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(56, 189, 248, 0.65);
+  background: rgba(37, 99, 235, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    width 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    margin 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms ease,
+    border-color 220ms ease,
+    opacity 200ms ease;
+}
+.fx-cursor-label {
+  font-family: var(--font-ui);
+  font-size: 0.625rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #ffffff;
+  white-space: nowrap;
+  opacity: 0;
+  transform: scale(0.75);
+  transition: opacity 160ms ease, transform 180ms ease;
+}
+
+/* Trạng thái hover link / nút */
+.fx-cursor-ring.is-hover {
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  background: rgba(37, 99, 235, 0.16);
+  border-color: #60a5fa;
+}
+/* Trạng thái hiện chữ ngữ cảnh trên thẻ tài liệu / tiến độ */
+.fx-cursor-ring.is-card {
+  width: 82px;
+  height: 32px;
+  margin: -16px 0 0 -41px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.88);
+  border-color: rgba(56, 189, 248, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+.fx-cursor-ring.is-card .fx-cursor-label {
+  opacity: 1;
+  transform: scale(1);
+}
+/* Ẩn gọn khi gõ chữ trong ô input hoặc xem iframe PDF */
+.fx-cursor-ring.is-hidden,
+.fx-cursor-dot.is-hidden {
+  opacity: 0 !important;
+}
+
+/* ---------- 6. KHU HERO VỚI NỀN WEBGL (#0a0a0a + NHẤN XANH DƯƠNG) ---------- */
+.hero-banner {
+  background: #0a0a0a !important;
+  border-color: rgba(59, 130, 246, 0.25) !important;
+  color: #f8fafc;
+  box-shadow: 0 18px 40px -16px rgba(15, 23, 42, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+.hero-banner::before {
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, #2563eb 35%, #38bdf8 65%, transparent 100%);
+  z-index: 3;
+}
+.hero-banner > *:not(.fx-hero-canvas):not(.fx-hero-fallback) {
+  position: relative;
+  z-index: 2;
+}
+.hero-banner .hero-title {
+  color: #ffffff;
+}
+.hero-banner .hero-desc {
+  color: #cbd5e1;
+}
+.hero-banner .hero-search-input {
+  background: rgba(15, 23, 42, 0.72);
+  border-color: rgba(148, 163, 184, 0.26);
+  color: #f8fafc;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+.hero-banner .hero-search-input::placeholder {
+  color: #94a3b8;
+}
+.hero-banner .hero-search-input:focus {
+  background: rgba(15, 23, 42, 0.92);
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
+}
+.hero-banner .hero-search-wrap i.ph-duotone {
+  color: #94a3b8;
+}
+.hero-banner .hero-search-wrap:focus-within i.ph-duotone {
+  color: #38bdf8;
+}
+.hero-banner .btn-secondary,
+.hero-banner .btn-icon {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(148, 163, 184, 0.22);
+  color: #e2e8f0;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.hero-banner .btn-secondary:hover:not(:disabled),
+.hero-banner .btn-icon:hover {
+  background: rgba(37, 99, 235, 0.24);
+  border-color: rgba(96, 165, 250, 0.55);
+  color: #ffffff;
+}
+
+/* Canvas WebGL trong khu Hero */
+.fx-hero-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  display: block;
+}
+
+/* Nền CSS thay thế khi thiết bị yếu / cảm ứng / không có WebGL */
+.fx-hero-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(circle at 20% 22%, rgba(37, 99, 235, 0.34), transparent 52%),
+    radial-gradient(circle at 82% 76%, rgba(56, 189, 248, 0.22), transparent 50%),
+    radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px),
+    #0a0a0a;
+  background-size: 100% 100%, 100% 100%, 24px 24px, 100% 100%;
+  transition: opacity 300ms ease;
+}
+.hero-banner.fx-webgl-fallback .fx-hero-fallback {
+  opacity: 1;
+}
+.hero-banner.fx-webgl-fallback .fx-hero-canvas {
+  display: none;
+}
+
+/* ---------- 7. SPLIT TEXT MASK REVEAL (BẢO TOÀN DẤU TIẾNG VIỆT) ---------- */
+.fx-split-word {
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.fx-split-char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* ---------- 8. DẢI CHỮ CHẠY NGANG (MARQUEE) DƯỚI HERO ---------- */
+.fx-marquee-wrap {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background: color-mix(in srgb, var(--bg-surface) 78%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 9px 0;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+.fx-marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: fxMarquee 32s linear infinite;
+}
+.fx-marquee-wrap:hover .fx-marquee-track {
+  animation-play-state: paused;
+}
+.fx-marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-right: 24px;
+}
+.fx-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.fx-marquee-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.8);
+}
+@keyframes fxMarquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ---------- 9. GLASSMORPHISM NHẸ CHO CÁC BỀ MẶT CHÍNH ---------- */
+.sidebar,
+.filter-bar,
+.panel,
+.stat-card {
+  background: color-mix(in srgb, var(--bg-surface) 86%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+[data-theme="dark"] .sidebar,
+[data-theme="dark"] .filter-bar,
+[data-theme="dark"] .panel,
+[data-theme="dark"] .stat-card {
+  background: rgba(17, 17, 22, 0.78);
+}
+
+/* ---------- 10. THẺ TÀI LIỆU: 3D TILT + GLARE + VIỀN GRADIENT PHÁT SÁNG ---------- */
+.item-card {
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  --mx: 50%;
+  --my: 50%;
+  --glow-op: 0;
+}
+/* Viền gradient phát sáng chạy theo tọa độ con trỏ */
+.item-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: radial-gradient(
+    240px circle at var(--mx) var(--my),
+    rgba(56, 189, 248, 0.92),
+    rgba(37, 99, 235, 0.55) 45%,
+    transparent 72%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: var(--glow-op);
+  pointer-events: none;
+  z-index: 3;
+  transition: opacity 220ms ease;
+}
+/* Ánh sáng glare mềm phản chiếu trên mặt thẻ */
+.item-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    280px circle at var(--mx) var(--my),
+    rgba(56, 189, 248, 0.14),
+    rgba(37, 99, 235, 0.05) 40%,
+    transparent 70%
+  );
+  opacity: var(--glow-op);
+  pointer-events: none;
+  z-index: 1;
+  transition: opacity 220ms ease;
+}
+.item-card > * {
+  position: relative;
+  z-index: 2;
+}
+.item-card.is-tilting {
+  transition: border-color 180ms ease, box-shadow 180ms ease !important;
+}
+
+/* ---------- 11. ANIMATION MỞ / ĐÓNG MƯỢT CHO MODAL & KHUNG CHAT AI ---------- */
+.modal-overlay {
+  display: flex !important;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+  transition:
+    opacity 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 240ms ease,
+    backdrop-filter 260ms ease;
+}
+.modal-overlay.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.modal-overlay .modal-box {
+  animation: none !important;
+  opacity: 0;
+  transform: translateY(16px) scale(0.95);
+  will-change: transform, opacity;
+  transition:
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease;
+}
+.modal-overlay.open .modal-box {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Khung chat AI đóng mở bằng scale + opacity mượt */
+.ai-panel {
+  display: flex !important;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(16px) scale(0.95);
+  transform-origin: bottom right;
+  animation: none !important;
+  will-change: transform, opacity;
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease,
+    visibility 240ms ease;
+}
+.ai-panel.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+html.gate-active .ai-panel {
+  display: none !important;
+}
+
+/* ---------- 12. MICRO-INTERACTION TIM NỔ HẠT & SKELETON NÂNG CẤP ---------- */
+.fx-heart-particle {
+  position: fixed;
+  z-index: 10040;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.fx-heart-ring {
+  position: fixed;
+  z-index: 10039;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border-radius: 50%;
+  border: 2px solid #f43f5e;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.skeleton-card {
+  position: relative;
+  overflow: hidden;
+}
+.sk-line {
+  background: linear-gradient(
+    90deg,
+    var(--bg-subtle) 20%,
+    rgba(56, 189, 248, 0.14) 50%,
+    var(--bg-subtle) 80%
+  );
+  background-size: 220% 100%;
+  animation: shimmer 1.25s infinite ease-in-out;
+}
+
+/* ---------- 13. TÔN TRỌNG PREFERS-REDUCED-MOTION ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .fx-preloader,
+  .fx-cursor-dot,
+  .fx-cursor-ring,
+  .fx-route-curtain,
+  .fx-noise-overlay {
+    display: none !important;
+  }
+  .fx-marquee-track {
+    animation: none !important;
+  }
+  .modal-overlay,
+  .modal-overlay .modal-box,
+  .ai-panel {
+    transition: none !important;
+  }
+}
