@@ -1173,10 +1173,14 @@
       color: var(--text-muted);
       padding: 0 2px;
     }
-
-    /* =========================================================
+/* =========================================================
        MODAL, FORM & TOAST
        ========================================================= */
+    /* ĐÃ SỬA: Khóa cuộn trang phía sau khi modal mở */
+    body.modal-open {
+      overflow: hidden;
+    }
+
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -1186,12 +1190,15 @@
       justify-content: center;
       padding: 16px;
       z-index: 120;
+      overscroll-behavior: contain; /* ĐÃ SỬA: Chặn kéo cuộn lan ra nền trên mobile */
     }
     .modal-overlay.open { display: flex; }
+
     .modal-box {
       width: 100%;
       max-width: 540px;
       max-height: 90vh;
+      max-height: 90dvh; /* ĐÃ SỬA: Ưu tiên 90dvh cho thanh địa chỉ động trên điện thoại */
       background: var(--bg-surface);
       border: 1px solid var(--border-color);
       border-radius: var(--radius-lg);
@@ -1201,17 +1208,42 @@
       overflow: hidden;
     }
     .modal-box.modal-lg { max-width: 860px; }
+
+    /* ĐÃ SỬA (QUAN TRỌNG): Cho phép <form> co giãn trong flex column để .modal-body cuộn được */
+    .modal-box > form {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: hidden;
+    }
+
     .modal-header {
+      flex-shrink: 0; /* ĐÃ SỬA: Giữ Header luôn cố định ở trên */
       padding: 16px 20px;
       border-bottom: 1px solid var(--border-color);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      background: var(--bg-surface);
     }
     .modal-header h2 { font-size: 1.125rem; font-weight: 600; }
-    .modal-body { padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
+
+    .modal-body {
+      flex: 1 1 auto; /* ĐÃ SỬA: Chiếm phần còn lại và tự thu gọn khi vượt max-height */
+      min-height: 0;  /* ĐÃ SỬA: Bắt buộc để overflow-y hoạt động đúng trong Flexbox */
+      padding: 20px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
     .modal-footer {
+      flex-shrink: 0; /* ĐÃ SỬA: Giữ Footer (Hủy / Lưu) luôn cố định ở dưới */
       padding: 12px 20px;
       border-top: 1px solid var(--border-color);
       display: flex;
@@ -1254,9 +1286,12 @@
       transition: border-color var(--transition), background-color var(--transition);
     }
     .dropzone.dragover, .dropzone:hover { border-color: var(--primary-text); background: var(--primary-soft); }
+
     .relation-picker {
-      max-height: 148px;
+      max-height: 200px; /* ĐÃ SỬA: Giới hạn khoảng 200px và tự cuộn riêng */
       overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
       border: 1px solid var(--border-color);
       border-radius: var(--radius-sm);
       background: var(--bg-app);
@@ -2056,10 +2091,18 @@
           setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 220);
         }, 3000);
       }
+// ĐÃ SỬA: Đồng bộ khóa cuộn trang nền dựa trên việc còn modal nào đang mở hay không
+      function syncBodyScrollLock() {
+        const hasOpenModal = Boolean(document.querySelector('.modal-overlay.open'));
+        document.body.classList.toggle('modal-open', hasOpenModal);
+      }
 
       function openModal(id) {
         const el = document.getElementById(id);
-        if (el) el.classList.add('open');
+        if (el) {
+          el.classList.add('open');
+          syncBodyScrollLock(); // ĐÃ SỬA: Khóa cuộn body khi mở modal
+        }
       }
 
       function closeModal(id) {
@@ -2069,8 +2112,8 @@
           document.getElementById('previewBox').innerHTML = '';
           state.activePreviewFile = null;
         }
+        syncBodyScrollLock(); // ĐÃ SỬA: Mở lại cuộn body khi đã đóng hết modal
       }
-
       function openConfirm(title, msg, okText, cb) {
         document.getElementById('confirmTitle').textContent = title;
         document.getElementById('confirmMessage').textContent = msg;
