@@ -100,6 +100,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Roboto:wght@400;500;700&subset=vietnamese&display=swap" rel="stylesheet" />
 
+  <!-- Font nâng cấp giao diện: Be Vietnam Pro (chữ chính) + JetBrains Mono (nhãn nhỏ) -->
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
   <!-- Phosphor Icons Duotone CDN -->
   <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css" />
 
@@ -1644,10 +1647,13 @@
   </style>
   <!-- Hiệu ứng & Motion Layer (Tluc25) -->
   <link rel="stylesheet" href="css/motion.css" />
+  <!-- Lớp nâng cấp giao diện (phải nằm SAU motion.css). Muốn quay về như cũ: xóa dòng này và dòng js/upgrade.js bên dưới -->
+  <link rel="stylesheet" href="css/upgrade.css?v=1" />
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script defer src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
   <script defer src="js/motion.js"></script>
+  <script defer src="js/upgrade.js?v=1"></script>
 </head>
 <body>
   <!-- ==================== CỔNG CÂU HỎI VUI ==================== -->
@@ -2190,6 +2196,14 @@
       </div>
     </div>
   </div>
+
+  <!-- ==================== THANH ĐIỀU HƯỚNG DƯỚI (CHỈ HIỆN TRÊN ĐIỆN THOẠI) ==================== -->
+  <nav id="upBottomNav" class="up-bottom-nav" aria-label="Điều hướng nhanh">
+    <a href="#/" data-up-route="home"><i class="ph-duotone ph-house" aria-hidden="true"></i><span>Trang chủ</span></a>
+    <a href="#/yeu-thich" data-up-route="fav"><i class="ph-duotone ph-heart" aria-hidden="true"></i><span>Yêu thích</span></a>
+    <a href="#/chua-lam" data-up-route="todo"><i class="ph-duotone ph-list-checks" aria-hidden="true"></i><span>Chưa làm</span></a>
+    <button type="button" id="upBottomSubjects" data-up-route="subject" aria-label="Mở danh sách môn học"><i class="ph-duotone ph-books" aria-hidden="true"></i><span>Môn học</span></button>
+  </nav>
 
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
