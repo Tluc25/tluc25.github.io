@@ -1,7 +1,7 @@
 /* ==========================================================================
    Tluc25 — NEO (lớp giao diện mới)
    - Nền gradient xanh với các ký tự ASCII chuyển động (X 0 S 8 # @)
-   - Ảnh mèo tròn ở giữa (images/cat.jpg), thanh thông báo chạy chữ "MỚI 2026"
+   - Ảnh mèo tròn ở giữa (cat.jpg), thanh thông báo chạy chữ "MỚI 2026"
    - Bật / tắt kiểu "trang chủ" theo hash route
    Chỉ thao tác hiển thị: KHÔNG đụng tới Supabase, phân quyền, cổng câu hỏi...
    Gỡ bỏ: xóa 2 dòng neo.css / neo.js trong index.html là về giao diện cũ.
@@ -136,7 +136,7 @@
   }
 
   /* ---------- 2. ẢNH MÈO TRÒN Ở GIỮA (thay cho quả cầu halftone) ---------- */
-  var ORB_IMAGE = 'images/cat.jpg';
+  var ORB_IMAGE = 'cat.jpg';
 
   function buildOrb() {
     var orb = doc.createElement('div');
