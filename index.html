@@ -35,6 +35,8 @@
 
       // Thông tin thương hiệu & liên hệ
       SITE_NAME: 'Tluc25',
+      // Chữ lớn ở giữa trang chủ
+      HOME_TITLE: 'TLucdepzai',
       BRAND_SUBTITLE: 'IUHER ',
       SITE_TAGLINE: 'Kho link Azota và tài liệu ôn bài của TanLuc',
       CONTACT_LABEL: 'Góp ý hoặc báo link hỏng:',
@@ -1780,7 +1782,7 @@
         <section class="hero-banner">
           <div class="hero-top">
             <div>
-              <h1 class="hero-title" id="heroTitle">Tluc25</h1>
+              <h1 class="hero-title" id="heroTitle">TLucdepzai</h1>
               <p class="hero-desc" id="heroDesc">Kho link Azota và tài liệu ôn bài của TanLuc</p>
             </div>
             <div class="hero-right">
@@ -3125,7 +3127,7 @@
             headingEl.textContent = 'Các bài Azota bạn chưa đánh dấu hoàn thành';
             document.title = 'Bài chưa làm — ' + CFG.SITE_NAME;
           } else {
-            heroTitle.textContent = CFG.SITE_NAME;
+            heroTitle.textContent = CFG.HOME_TITLE || CFG.SITE_NAME;
             headingEl.textContent = 'Tất cả tài liệu';
             document.title = CFG.SITE_NAME + ' — ' + CFG.BRAND_SUBTITLE;
           }
