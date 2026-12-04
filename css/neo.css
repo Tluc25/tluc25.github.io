@@ -1,0 +1,515 @@
+/* =========================================================
+   TLUC25 — GIAO DIỆN "NEO" (css/neo.css)
+   Phong cách: nền gradient xanh + chữ ASCII chuyển động, quả cầu
+   halftone, tiêu đề cực lớn, nút dạng viên thuốc, kính mờ.
+   Nạp SAU CÙNG (sau motion.css và upgrade.css) nên ghi đè được.
+   Chỉ đổi giao diện, không đụng logic, id hay khóa Supabase.
+   Muốn quay về như cũ: xóa 2 dòng nạp neo.css và neo.js trong
+   index.html (và dòng cấu hình FX) là xong.
+   Có đủ Chế độ Sáng và Chế độ Tối, có bản cho điện thoại.
+   ========================================================= */
+
+/* ---------- 1. BIẾN MÀU RIÊNG ---------- */
+:root {
+  --neo-accent-a: #22c55e;
+  --neo-accent-b: #15803d;
+  --neo-pill-bg: #0b1220;
+  --neo-pill-fg: #ffffff;
+  --neo-glass: rgba(255, 255, 255, 0.68);
+  --neo-glass-strong: rgba(255, 255, 255, 0.86);
+  --neo-glass-border: rgba(255, 255, 255, 0.75);
+  --neo-card-shadow: 0 18px 40px -22px rgba(30, 50, 150, 0.35);
+  --neo-radius-xl: 28px;
+}
+[data-theme="dark"] {
+  --neo-accent-a: #4ade80;
+  --neo-accent-b: #16a34a;
+  --neo-pill-bg: #f5f7ff;
+  --neo-pill-fg: #0b1220;
+  --neo-glass: rgba(16, 19, 32, 0.64);
+  --neo-glass-strong: rgba(12, 15, 26, 0.82);
+  --neo-glass-border: rgba(148, 163, 184, 0.16);
+  --neo-card-shadow: 0 18px 44px -22px rgba(0, 0, 0, 0.75);
+}
+
+/* ---------- 2. NỀN GRADIENT + ASCII (do js/neo.js dựng) ---------- */
+.neo-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: min(900px, 124vh);
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(56% 40% at 50% 26%, rgba(255, 255, 255, 0.30), transparent 70%),
+    linear-gradient(180deg, #5fb1ff 0%, #3d8bff 20%, #4a63f2 38%, #9fb1f6 56%, #dfe6fb 74%, #f3f6fc 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 66%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 66%, transparent 100%);
+}
+[data-theme="dark"] .neo-backdrop {
+  background:
+    radial-gradient(56% 40% at 50% 28%, rgba(70, 130, 255, 0.40), transparent 70%),
+    linear-gradient(180deg, #0a1330 0%, #0e2272 24%, #1534a8 40%, #10256f 58%, #0a1236 76%, #07080d 100%);
+}
+.neo-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(20, 35, 110, 0.10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(20, 35, 110, 0.10) 1px, transparent 1px);
+  background-size: 46px 46px;
+  -webkit-mask-image: linear-gradient(180deg, transparent 42%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 42%, #000 78%, transparent 100%);
+}
+[data-theme="dark"] .neo-backdrop::after {
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.09) 1px, transparent 1px);
+}
+.neo-ascii {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Cổng câu hỏi vui: dùng luôn nền này cho đẹp từ cái nhìn đầu tiên */
+html.gate-active .neo-backdrop {
+  position: fixed;
+  height: 100vh;
+  height: 100dvh;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+html.gate-active .fun-gate { background: transparent; }
+
+.gate-card {
+  background: var(--neo-glass-strong);
+  border: 1px solid var(--neo-glass-border);
+  border-radius: 34px;
+  box-shadow: 0 40px 90px -30px rgba(10, 25, 120, 0.7);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  backdrop-filter: blur(22px) saturate(1.5);
+}
+.gate-pill {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--neo-pill-bg);
+  color: var(--neo-pill-fg);
+  border-radius: 999px;
+}
+@media (max-width: 600px) {
+  .gate-pill { font-size: 0.6rem; letter-spacing: 0.04em; padding-inline: 12px; }
+}
+.gate-question { font-weight: 800; letter-spacing: -0.045em; }
+.gate-btn { border-radius: 999px; }
+.gate-btn-yes {
+  background: var(--neo-pill-bg);
+  color: var(--neo-pill-fg);
+  box-shadow: 0 14px 30px -14px rgba(11, 18, 32, 0.8);
+}
+.gate-btn-yes:hover {
+  background: linear-gradient(135deg, var(--neo-accent-a), var(--neo-accent-b));
+  color: #ffffff;
+  filter: none;
+}
+.gate-btn-no { border-radius: 999px; }
+
+/* ---------- 3. HERO: Ở GIỮA, QUẢ CẦU, TIÊU ĐỀ CỰC LỚN ---------- */
+.hero-banner {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0;
+  overflow: visible;
+  padding: 6px 0 4px;
+  gap: 20px;
+  align-items: center;
+  text-align: center;
+  color: var(--text-primary);
+}
+.hero-banner::before { display: none; }
+.fx-hero-canvas,
+.fx-hero-fallback { display: none !important; }
+
+.hero-top { display: contents; }
+.hero-top > div:first-child { order: 3; text-align: center; max-width: 100%; }
+.hero-search-wrap { order: 4; max-width: 760px; }
+.hero-right { order: 5; justify-content: center; }
+
+/* Nhãn nhỏ phía trên tiêu đề */
+.hero-top > div:first-child::before {
+  color: rgba(11, 18, 32, 0.62);
+  margin-bottom: 14px;
+}
+[data-theme="dark"] .hero-top > div:first-child::before { color: #8fc2ff; }
+
+.hero-banner .hero-title {
+  color: var(--text-primary);
+  font-size: clamp(2rem, 4.6vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1.08;
+  text-shadow: none;
+  overflow-wrap: anywhere;
+}
+.hero-banner .hero-title .fx-split-word {
+  padding-top: 0.06em;
+  margin-top: -0.06em;
+  padding-bottom: 0.17em;
+  margin-bottom: -0.17em;
+}
+.hero-banner .hero-desc {
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: clamp(0.88rem, 1.5vw, 1.2rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  max-width: 60ch;
+  margin: 14px auto 0;
+}
+
+/* Trang chủ: tiêu đề khổng lồ + đuôi ".iuher" gradient xanh lá */
+.hero-banner.neo-home .hero-title {
+  font-size: clamp(2.5rem, 7.4vw, 8rem);
+  line-height: 1.02;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+}
+.hero-banner.neo-home .hero-title::after {
+  content: ".iuher";
+  background: linear-gradient(90deg, var(--neo-accent-a) 0%, var(--neo-accent-b) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.hero-banner.neo-home .hero-desc { font-size: clamp(0.9rem, 1.7vw, 1.3rem); }
+
+/* Ô tìm kiếm dạng viên thuốc kính mờ */
+.hero-banner .hero-search-input {
+  min-height: 60px;
+  padding-left: 54px;
+  padding-right: 92px;
+  border-radius: 999px;
+  background: var(--neo-glass-strong);
+  border: 1px solid var(--neo-glass-border);
+  color: var(--text-primary);
+  box-shadow: 0 22px 44px -22px rgba(20, 40, 160, 0.55);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+}
+.hero-banner .hero-search-input::placeholder { color: var(--text-muted); }
+.hero-banner .hero-search-input:focus {
+  background: var(--neo-glass-strong);
+  border-color: var(--neo-accent-a);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--neo-accent-a) 25%, transparent), 0 22px 44px -22px rgba(20, 40, 160, 0.55);
+}
+.hero-banner .hero-search-wrap i.ph-duotone { left: 22px; color: var(--text-muted); }
+.hero-banner .hero-search-wrap:focus-within i.ph-duotone { color: var(--neo-accent-b); }
+.hero-search-wrap::after { right: 20px; border-radius: 999px; color: var(--text-muted); }
+
+/* Nút trong hero: chữ mono in hoa, bo tròn hết cỡ */
+.hero-banner .btn {
+  min-height: 46px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.hero-banner .btn-secondary,
+.hero-banner .btn-icon {
+  background: var(--neo-glass-strong);
+  border: 1px solid var(--neo-glass-border);
+  color: var(--text-primary);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 12px 28px -16px rgba(20, 40, 160, 0.5);
+}
+.hero-banner .btn-secondary:hover:not(:disabled),
+.hero-banner .btn-icon:hover {
+  background: var(--neo-pill-bg);
+  border-color: transparent;
+  color: var(--neo-pill-fg);
+}
+.hero-banner .btn-icon {
+  width: 46px;
+  height: 46px;
+  min-height: 46px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+/* Trang con (môn học, yêu thích...): gọn hơn, không quả cầu */
+.hero-banner:not(.neo-home) .neo-orb,
+.hero-banner:not(.neo-home) .neo-ticker { display: none; }
+
+/* ---------- 4. HUY HIỆU THÔNG BÁO CHẠY CHỮ (TRÊN HERO) ---------- */
+.neo-ticker {
+  order: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 560px);
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--neo-glass);
+  border: 1px solid var(--neo-glass-border);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: 0 14px 34px -18px rgba(20, 40, 160, 0.6);
+  text-align: left;
+}
+.neo-ticker-badge {
+  flex-shrink: 0;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: var(--neo-pill-bg);
+  color: var(--neo-pill-fg);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  white-space: nowrap;
+}
+.neo-ticker-view {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 9%, #000 91%, transparent 100%);
+}
+.neo-ticker-track {
+  display: inline-flex;
+  width: max-content;
+  animation: neoTicker 30s linear infinite;
+  will-change: transform;
+}
+.neo-ticker:hover .neo-ticker-track { animation-play-state: paused; }
+.neo-ticker-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 44px;
+  padding-right: 44px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+.neo-ticker-group b { color: var(--neo-accent-b); font-weight: 700; }
+[data-theme="dark"] .neo-ticker-group b { color: var(--neo-accent-a); }
+.neo-ticker-go {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: var(--neo-pill-bg);
+  color: var(--neo-pill-fg);
+  font-size: 1rem;
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+.neo-ticker-go:hover { transform: translate(2px, -2px) scale(1.05); background: var(--neo-accent-b); color: #ffffff; }
+@keyframes neoTicker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ---------- 5. QUẢ CẦU HALFTONE ---------- */
+.neo-orb {
+  order: 1;
+  position: relative;
+  width: clamp(150px, 19vw, 214px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #090a0e;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.35),
+    0 0 0 9px rgba(255, 255, 255, 0.14),
+    0 34px 80px -24px rgba(8, 20, 150, 0.8);
+  animation: neoFloat 7s ease-in-out infinite;
+}
+.neo-orb canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 50%;
+}
+@keyframes neoFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+/* ---------- 6. THANH BÊN: KÍNH MỜ NỔI, NÚT VIÊN THUỐC ---------- */
+.sidebar {
+  background: var(--neo-glass);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  backdrop-filter: blur(22px) saturate(1.5);
+}
+[data-theme="dark"] .sidebar { background: var(--neo-glass); }
+.sidebar-header { border-bottom: 0; padding-bottom: 6px; }
+.sidebar .brand-logo {
+  padding: 6px 16px 6px 6px;
+  border-radius: 999px;
+  background: var(--neo-glass-strong);
+  border: 1px solid var(--neo-glass-border);
+  box-shadow: 0 10px 24px -16px rgba(20, 40, 160, 0.5);
+}
+.sidebar .brand-mark { border-radius: 50%; }
+.sidebar .brand-name { font-size: 1.15rem; }
+
+.nav-item { border-radius: 22px; padding-left: 16px; }
+.nav-item:hover { background: var(--primary-soft); }
+.nav-item.active {
+  background: var(--neo-pill-bg);
+  color: var(--neo-pill-fg);
+  font-weight: 700;
+  box-shadow: 0 12px 26px -14px rgba(11, 18, 32, 0.85);
+}
+.nav-item.active i.ph-duotone { color: var(--neo-pill-fg); }
+.nav-item.active::before { display: none; }
+.nav-item.active .nav-count { background: var(--neo-accent-a); color: #04140a; }
+.nav-count { border-radius: 999px; }
+
+.sidebar-admin-box {
+  background: transparent;
+  border-top: 1px solid var(--border-color);
+}
+
+@media (min-width: 901px) {
+  .sidebar {
+    inset: 14px auto 14px 14px;
+    width: calc(var(--sidebar-width) - 14px);
+    border: 1px solid var(--neo-glass-border);
+    border-radius: 32px;
+    box-shadow: 0 30px 70px -34px rgba(20, 40, 160, 0.55);
+    overflow: hidden;
+  }
+}
+
+/* ---------- 7. NÚT BẤM, TAB, BỘ LỌC ---------- */
+.btn { border-radius: 999px; }
+.btn-primary {
+  background: var(--neo-pill-bg);
+  color: var(--neo-pill-fg);
+  border-color: transparent;
+  box-shadow: 0 14px 30px -16px rgba(11, 18, 32, 0.85);
+}
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--neo-accent-a) 0%, var(--neo-accent-b) 100%);
+  color: #ffffff;
+  box-shadow: 0 16px 34px -14px rgba(21, 128, 61, 0.8);
+}
+.btn-secondary,
+.btn-subtle { border-radius: 999px; }
+.btn-icon { border-radius: 50%; }
+.icon-mini-btn { border-radius: 50%; }
+.chip-btn { border-radius: 999px; }
+
+.subject-tabs-bar {
+  border-radius: 999px;
+  padding: 6px;
+  background: var(--neo-glass);
+  border: 1px solid var(--neo-glass-border);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.subject-tab-btn { border-radius: 999px; }
+.subject-tab-btn.active {
+  background: var(--neo-pill-bg);
+  color: var(--neo-pill-fg);
+  box-shadow: 0 12px 26px -14px rgba(11, 18, 32, 0.85);
+}
+.subject-tab-btn.active i.ph-duotone { color: var(--neo-pill-fg); }
+.subject-tab-btn.active .tab-pill-count { background: var(--neo-accent-a); color: #04140a; }
+
+.filter-select { border-radius: 999px; padding-left: 16px; }
+
+/* ---------- 8. DẢI CHỮ CHẠY, THỐNG KÊ, THẺ ---------- */
+.fx-marquee-wrap {
+  border-radius: 999px;
+  background: var(--neo-glass);
+  border-color: var(--neo-glass-border);
+  padding: 11px 0;
+}
+.fx-marquee-item {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+}
+.fx-marquee-dot {
+  background: var(--neo-accent-a);
+  box-shadow: 0 0 10px var(--neo-accent-a);
+}
+
+.stat-card,
+.panel,
+.filter-bar,
+.item-card {
+  border-radius: var(--neo-radius-xl);
+  background: var(--neo-glass);
+  border-color: var(--neo-glass-border);
+  box-shadow: var(--neo-card-shadow);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3);
+  backdrop-filter: blur(16px) saturate(1.3);
+}
+.filter-bar { border-radius: 30px; }
+.progress-card { border-radius: 20px; }
+.stat-icon { border-radius: 50%; }
+.stat-val { font-weight: 800; letter-spacing: -0.06em; }
+
+.badge { border-radius: 999px; }
+.card-title { letter-spacing: -0.03em; }
+
+.section-heading h2 { font-weight: 800; }
+.section-heading h2 i.ph-duotone,
+.panel-title i.ph-duotone { border-radius: 50%; }
+
+.modal-overlay .modal-box { border-radius: 30px; }
+
+.app-footer { border-top-color: var(--neo-glass-border); }
+.ai-launcher { box-shadow: 0 20px 44px -16px rgba(20, 50, 190, 0.7); }
+
+/* ---------- 9. ĐIỆN THOẠI ---------- */
+@media (max-width: 900px) {
+  .neo-backdrop { height: min(760px, 120vh); }
+  .hero-banner { padding: 4px 0 2px; gap: 16px; }
+  .hero-banner.neo-home .hero-title { font-size: clamp(2.3rem, 12.4vw, 4.6rem); }
+  .hero-banner .hero-search-input { min-height: 54px; }
+  .up-bottom-nav .is-active {
+    background: var(--neo-pill-bg);
+    color: var(--neo-pill-fg);
+  }
+  .up-bottom-nav { border-radius: 999px; }
+  .up-bottom-nav a,
+  .up-bottom-nav button { border-radius: 999px; }
+  .sidebar { border-radius: 0 28px 28px 0; }
+}
+@media (max-width: 600px) {
+  .neo-ticker { padding: 5px; }
+  .neo-ticker-badge { padding: 6px 10px; font-size: 0.62rem; }
+  .neo-ticker-group { font-size: 0.72rem; }
+  .stat-card,
+  .panel,
+  .item-card { border-radius: 24px; }
+  .hero-banner .btn { padding: 9px 16px; }
+}
+
+/* ---------- 10. GIẢM CHUYỂN ĐỘNG ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .neo-orb { animation: none; }
+  .neo-ticker-track { animation: none; }
+  .neo-ticker-group + .neo-ticker-group { display: none; }
+}
