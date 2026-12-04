@@ -1,7 +1,7 @@
 /* ==========================================================================
    Tluc25 — NEO (lớp giao diện mới)
    - Nền gradient xanh với các ký tự ASCII chuyển động (X 0 S 8 # @)
-   - Quả cầu halftone, thanh thông báo chạy chữ "MỚI 2026"
+   - Ảnh mèo tròn ở giữa (images/cat.jpg), thanh thông báo chạy chữ "MỚI 2026"
    - Bật / tắt kiểu "trang chủ" theo hash route
    Chỉ thao tác hiển thị: KHÔNG đụng tới Supabase, phân quyền, cổng câu hỏi...
    Gỡ bỏ: xóa 2 dòng neo.css / neo.js trong index.html là về giao diện cũ.
@@ -135,61 +135,20 @@
     } catch (e) {}
   }
 
-  /* ---------- 2. QUẢ CẦU HALFTONE ---------- */
+  /* ---------- 2. ẢNH MÈO TRÒN Ở GIỮA (thay cho quả cầu halftone) ---------- */
+  var ORB_IMAGE = 'images/cat.jpg';
+
   function buildOrb() {
     var orb = doc.createElement('div');
     orb.className = 'neo-orb';
-    orb.setAttribute('aria-hidden', 'true');
-    var cv = doc.createElement('canvas');
-    orb.appendChild(cv);
-
-    var ctx = cv.getContext('2d');
-    var N = 440; // độ phân giải nội bộ
-    cv.width = N; cv.height = N;
-    if (!ctx) return orb;
-
-    function frame(t) {
-      var cx = N / 2, R = N / 2 - 6, step = 11;
-      ctx.clearRect(0, 0, N, N);
-      var ang = t * 0.00035;
-      // Hướng sáng xoay chậm quanh quả cầu
-      var lx = Math.cos(ang) * 0.7, ly = -0.55 + Math.sin(ang * 1.3) * 0.15, lz = 0.6;
-      var ln = Math.sqrt(lx * lx + ly * ly + lz * lz);
-      lx /= ln; ly /= ln; lz /= ln;
-      ctx.fillStyle = '#eef3ff';
-      for (var y = step / 2; y < N; y += step) {
-        for (var x = step / 2 + ((Math.round(y / step) % 2) ? step / 2 : 0); x < N; x += step) {
-          var nx = (x - cx) / R, ny = (y - cx) / R;
-          var d2 = nx * nx + ny * ny;
-          if (d2 > 0.97) continue;
-          var nz = Math.sqrt(1 - d2);
-          var lit = nx * lx + ny * ly + nz * lz;
-          // vài vệt sóng để quả cầu trông "có hồn" hơn một khối nhẵn
-          lit += 0.16 * Math.sin(nx * 7 + ang * 6) * Math.cos(ny * 6 - ang * 4);
-          if (lit <= 0.03) continue;
-          lit = Math.pow(lit, 1.35);
-          var rad = Math.min(step * 0.5, lit * step * 0.62);
-          ctx.beginPath();
-          ctx.arc(x, y, rad, 0, 6.2832);
-          ctx.fill();
-        }
-      }
-    }
-
-    frame(0);
-    if (!reduceMotion) {
-      var run = true, last = 0;
-      doc.addEventListener('visibilitychange', function () { run = !doc.hidden; if (run) tick(performance.now()); });
-      var tick = function (now) {
-        if (!run) return;
-        requestAnimationFrame(tick);
-        if (now - last < 66) return; // ~15fps là đủ cho hiệu ứng halftone
-        last = now;
-        if (orb.offsetParent === null) return; // đang ẩn (trang môn học)
-        frame(now);
-      };
-      requestAnimationFrame(tick);
-    }
+    var img = doc.createElement('img');
+    img.src = ORB_IMAGE;
+    img.alt = 'TLucdepzai';
+    img.width = 477;
+    img.height = 477;
+    img.decoding = 'async';
+    img.draggable = false;
+    orb.appendChild(img);
     return orb;
   }
 
