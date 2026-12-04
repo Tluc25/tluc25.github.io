@@ -175,20 +175,12 @@ html.gate-active .fun-gate { background: transparent; }
   margin: 14px auto 0;
 }
 
-/* Trang chủ: tiêu đề khổng lồ + đuôi ".iuher" gradient xanh lá */
+/* Trang chủ: tiêu đề khổng lồ (chữ lấy từ HOME_TITLE trong index.html) */
 .hero-banner.neo-home .hero-title {
   font-size: clamp(2.5rem, 7.4vw, 8rem);
   line-height: 1.02;
   letter-spacing: -0.06em;
   white-space: nowrap;
-}
-.hero-banner.neo-home .hero-title::after {
-  content: ".iuher";
-  background: linear-gradient(90deg, var(--neo-accent-a) 0%, var(--neo-accent-b) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
 }
 .hero-banner.neo-home .hero-desc { font-size: clamp(0.9rem, 1.7vw, 1.3rem); }
 
@@ -327,7 +319,7 @@ html.gate-active .fun-gate { background: transparent; }
   to { transform: translateX(-50%); }
 }
 
-/* ---------- 5. QUẢ CẦU HALFTONE ---------- */
+/* ---------- 5. ẢNH MÈO TRÒN Ở GIỮA (trước đây là quả cầu halftone) ---------- */
 .neo-orb {
   order: 1;
   position: relative;
@@ -341,10 +333,12 @@ html.gate-active .fun-gate { background: transparent; }
     0 34px 80px -24px rgba(8, 20, 150, 0.8);
   animation: neoFloat 7s ease-in-out infinite;
 }
-.neo-orb canvas {
+.neo-orb img {
   width: 100%;
   height: 100%;
   display: block;
+  object-fit: cover;
+  object-position: 50% 40%;
   border-radius: 50%;
 }
 @keyframes neoFloat {
