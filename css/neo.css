@@ -1,35 +1,33 @@
 /* =========================================================
    TLUC25 — GIAO DIỆN "NEO" (css/neo.css)
-   Phong cách: nền gradient xanh + chữ ASCII chuyển động, quả cầu
-   halftone, tiêu đề cực lớn, nút dạng viên thuốc, kính mờ.
-   Nạp SAU CÙNG (sau motion.css và upgrade.css) nên ghi đè được.
-   Chỉ đổi giao diện, không đụng logic, id hay khóa Supabase.
-   Muốn quay về như cũ: xóa 2 dòng nạp neo.css và neo.js trong
-   index.html (và dòng cấu hình FX) là xong.
-   Có đủ Chế độ Sáng và Chế độ Tối, có bản cho điện thoại.
+   Chủ đề: Volcanic Ember & Carbon (Sáng & Tối)
    ========================================================= */
 
 /* ---------- 1. BIẾN MÀU RIÊNG ---------- */
 :root {
-  --neo-accent-a: #22c55e;
-  --neo-accent-b: #15803d;
-  --neo-pill-bg: #0b1220;
-  --neo-pill-fg: #ffffff;
-  --neo-glass: rgba(255, 255, 255, 0.68);
-  --neo-glass-strong: rgba(255, 255, 255, 0.86);
-  --neo-glass-border: rgba(255, 255, 255, 0.75);
-  --neo-card-shadow: 0 18px 40px -22px rgba(30, 50, 150, 0.35);
+  --primary: #ea580c;
+  --primary-soft: rgba(249, 115, 22, 0.12);
+  --neo-accent-a: #f97316;
+  --neo-accent-b: #c2410c;
+  --neo-pill-bg: #141416;
+  --neo-pill-fg: #fafaf9;
+  --neo-glass: rgba(255, 250, 247, 0.72);
+  --neo-glass-strong: rgba(255, 252, 250, 0.88);
+  --neo-glass-border: rgba(255, 237, 224, 0.78);
+  --neo-card-shadow: 0 18px 40px -22px rgba(124, 45, 18, 0.28);
   --neo-radius-xl: 28px;
 }
 [data-theme="dark"] {
-  --neo-accent-a: #4ade80;
-  --neo-accent-b: #16a34a;
-  --neo-pill-bg: #f5f7ff;
-  --neo-pill-fg: #0b1220;
-  --neo-glass: rgba(16, 19, 32, 0.64);
-  --neo-glass-strong: rgba(12, 15, 26, 0.82);
-  --neo-glass-border: rgba(148, 163, 184, 0.16);
-  --neo-card-shadow: 0 18px 44px -22px rgba(0, 0, 0, 0.75);
+  --primary: #fb923c;
+  --primary-soft: rgba(251, 146, 60, 0.15);
+  --neo-accent-a: #fb923c;
+  --neo-accent-b: #ea580c;
+  --neo-pill-bg: #fafaf9;
+  --neo-pill-fg: #121214;
+  --neo-glass: rgba(20, 18, 18, 0.68);
+  --neo-glass-strong: rgba(14, 13, 13, 0.86);
+  --neo-glass-border: rgba(251, 146, 60, 0.16);
+  --neo-card-shadow: 0 18px 44px -22px rgba(0, 0, 0, 0.85);
 }
 
 /* ---------- 2. NỀN GRADIENT + ASCII (do js/neo.js dựng) ---------- */
@@ -43,31 +41,31 @@
   pointer-events: none;
   overflow: hidden;
   background:
-    radial-gradient(56% 40% at 50% 26%, rgba(255, 255, 255, 0.30), transparent 70%),
-    linear-gradient(180deg, #5fb1ff 0%, #3d8bff 20%, #4a63f2 38%, #9fb1f6 56%, #dfe6fb 74%, #f3f6fc 100%);
+    radial-gradient(56% 40% at 50% 26%, rgba(255, 240, 220, 0.34), transparent 70%),
+    linear-gradient(180deg, #ff7e36 0%, #f9572a 20%, #d9381e 38%, #f2a285 56%, #f5dfd7 74%, #f8f5f2 100%);
   -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 66%, transparent 100%);
   mask-image: linear-gradient(180deg, #000 0%, #000 66%, transparent 100%);
 }
 [data-theme="dark"] .neo-backdrop {
   background:
-    radial-gradient(56% 40% at 50% 28%, rgba(70, 130, 255, 0.40), transparent 70%),
-    linear-gradient(180deg, #0a1330 0%, #0e2272 24%, #1534a8 40%, #10256f 58%, #0a1236 76%, #07080d 100%);
+    radial-gradient(56% 40% at 50% 28%, rgba(249, 115, 22, 0.36), transparent 70%),
+    linear-gradient(180deg, #1a0b07 0%, #4a1509 24%, #7c220c 40%, #3d1209 58%, #160c0a 76%, #09090b 100%);
 }
 .neo-backdrop::after {
   content: "";
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(20, 35, 110, 0.10) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(20, 35, 110, 0.10) 1px, transparent 1px);
+    linear-gradient(rgba(120, 35, 15, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(120, 35, 15, 0.09) 1px, transparent 1px);
   background-size: 46px 46px;
   -webkit-mask-image: linear-gradient(180deg, transparent 42%, #000 78%, transparent 100%);
   mask-image: linear-gradient(180deg, transparent 42%, #000 78%, transparent 100%);
 }
 [data-theme="dark"] .neo-backdrop::after {
   background-image:
-    linear-gradient(rgba(148, 163, 184, 0.09) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.09) 1px, transparent 1px);
+    linear-gradient(rgba(251, 146, 60, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(251, 146, 60, 0.08) 1px, transparent 1px);
 }
 .neo-ascii {
   position: absolute;
@@ -77,7 +75,7 @@
   display: block;
 }
 
-/* Cổng câu hỏi vui: dùng luôn nền này cho đẹp từ cái nhìn đầu tiên */
+/* Cổng câu hỏi vui */
 html.gate-active .neo-backdrop {
   position: fixed;
   height: 100vh;
@@ -91,7 +89,7 @@ html.gate-active .fun-gate { background: transparent; }
   background: var(--neo-glass-strong);
   border: 1px solid var(--neo-glass-border);
   border-radius: 34px;
-  box-shadow: 0 40px 90px -30px rgba(10, 25, 120, 0.7);
+  box-shadow: 0 40px 90px -30px rgba(124, 30, 12, 0.58);
   -webkit-backdrop-filter: blur(22px) saturate(1.5);
   backdrop-filter: blur(22px) saturate(1.5);
 }
@@ -112,7 +110,7 @@ html.gate-active .fun-gate { background: transparent; }
 .gate-btn-yes {
   background: var(--neo-pill-bg);
   color: var(--neo-pill-fg);
-  box-shadow: 0 14px 30px -14px rgba(11, 18, 32, 0.8);
+  box-shadow: 0 14px 30px -14px rgba(18, 18, 20, 0.8);
 }
 .gate-btn-yes:hover {
   background: linear-gradient(135deg, var(--neo-accent-a), var(--neo-accent-b));
@@ -145,10 +143,10 @@ html.gate-active .fun-gate { background: transparent; }
 
 /* Nhãn nhỏ phía trên tiêu đề */
 .hero-top > div:first-child::before {
-  color: rgba(11, 18, 32, 0.62);
+  color: rgba(20, 18, 18, 0.68);
   margin-bottom: 14px;
 }
-[data-theme="dark"] .hero-top > div:first-child::before { color: #8fc2ff; }
+[data-theme="dark"] .hero-top > div:first-child::before { color: #fdba74; }
 
 .hero-banner .hero-title {
   color: var(--text-primary);
@@ -175,7 +173,6 @@ html.gate-active .fun-gate { background: transparent; }
   margin: 14px auto 0;
 }
 
-/* Trang chủ: tiêu đề khổng lồ (chữ lấy từ HOME_TITLE trong index.html) */
 .hero-banner.neo-home .hero-title {
   font-size: clamp(2.5rem, 7.4vw, 8rem);
   line-height: 1.02;
@@ -193,7 +190,7 @@ html.gate-active .fun-gate { background: transparent; }
   background: var(--neo-glass-strong);
   border: 1px solid var(--neo-glass-border);
   color: var(--text-primary);
-  box-shadow: 0 22px 44px -22px rgba(20, 40, 160, 0.55);
+  box-shadow: 0 22px 44px -22px rgba(124, 35, 15, 0.36);
   -webkit-backdrop-filter: blur(14px) saturate(1.4);
   backdrop-filter: blur(14px) saturate(1.4);
 }
@@ -201,13 +198,13 @@ html.gate-active .fun-gate { background: transparent; }
 .hero-banner .hero-search-input:focus {
   background: var(--neo-glass-strong);
   border-color: var(--neo-accent-a);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--neo-accent-a) 25%, transparent), 0 22px 44px -22px rgba(20, 40, 160, 0.55);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--neo-accent-a) 26%, transparent), 0 22px 44px -22px rgba(124, 35, 15, 0.42);
 }
 .hero-banner .hero-search-wrap i.ph-duotone { left: 22px; color: var(--text-muted); }
 .hero-banner .hero-search-wrap:focus-within i.ph-duotone { color: var(--neo-accent-b); }
 .hero-search-wrap::after { right: 20px; border-radius: 999px; color: var(--text-muted); }
 
-/* Nút trong hero: chữ mono in hoa, bo tròn hết cỡ */
+/* Nút trong hero */
 .hero-banner .btn {
   min-height: 46px;
   padding: 10px 22px;
@@ -225,7 +222,7 @@ html.gate-active .fun-gate { background: transparent; }
   color: var(--text-primary);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
-  box-shadow: 0 12px 28px -16px rgba(20, 40, 160, 0.5);
+  box-shadow: 0 12px 28px -16px rgba(124, 35, 15, 0.34);
 }
 .hero-banner .btn-secondary:hover:not(:disabled),
 .hero-banner .btn-icon:hover {
@@ -241,11 +238,10 @@ html.gate-active .fun-gate { background: transparent; }
   border-radius: 50%;
 }
 
-/* Trang con (môn học, yêu thích...): gọn hơn, không quả cầu */
 .hero-banner:not(.neo-home) .neo-orb,
 .hero-banner:not(.neo-home) .neo-ticker { display: none; }
 
-/* ---------- 4. HUY HIỆU THÔNG BÁO CHẠY CHỮ (TRÊN HERO) ---------- */
+/* ---------- 4. HUY HIỆU THÔNG BÁO CHẠY CHỮ ---------- */
 .neo-ticker {
   order: 0;
   display: flex;
@@ -258,7 +254,7 @@ html.gate-active .fun-gate { background: transparent; }
   border: 1px solid var(--neo-glass-border);
   -webkit-backdrop-filter: blur(14px) saturate(1.4);
   backdrop-filter: blur(14px) saturate(1.4);
-  box-shadow: 0 14px 34px -18px rgba(20, 40, 160, 0.6);
+  box-shadow: 0 14px 34px -18px rgba(124, 35, 15, 0.42);
   text-align: left;
 }
 .neo-ticker-badge {
@@ -319,18 +315,18 @@ html.gate-active .fun-gate { background: transparent; }
   to { transform: translateX(-50%); }
 }
 
-/* ---------- 5. ẢNH MÈO TRÒN Ở GIỮA (trước đây là quả cầu halftone) ---------- */
+/* ---------- 5. ẢNH MÈO TRÒN Ở GIỮA ---------- */
 .neo-orb {
   order: 1;
   position: relative;
   width: clamp(150px, 19vw, 214px);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: #090a0e;
+  background: #121110;
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.35),
-    0 0 0 9px rgba(255, 255, 255, 0.14),
-    0 34px 80px -24px rgba(8, 20, 150, 0.8);
+    0 0 0 1px rgba(255, 237, 213, 0.4),
+    0 0 0 9px rgba(249, 115, 22, 0.16),
+    0 34px 80px -24px rgba(130, 32, 12, 0.72);
   animation: neoFloat 7s ease-in-out infinite;
 }
 .neo-orb img {
@@ -359,9 +355,12 @@ html.gate-active .fun-gate { background: transparent; }
   border-radius: 999px;
   background: var(--neo-glass-strong);
   border: 1px solid var(--neo-glass-border);
-  box-shadow: 0 10px 24px -16px rgba(20, 40, 160, 0.5);
+  box-shadow: 0 10px 24px -16px rgba(124, 35, 15, 0.34);
 }
-.sidebar .brand-mark { border-radius: 50%; }
+.sidebar .brand-mark {
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--neo-accent-a), var(--neo-accent-b));
+}
 .sidebar .brand-name { font-size: 1.15rem; }
 
 .nav-item { border-radius: 22px; padding-left: 16px; }
@@ -370,11 +369,11 @@ html.gate-active .fun-gate { background: transparent; }
   background: var(--neo-pill-bg);
   color: var(--neo-pill-fg);
   font-weight: 700;
-  box-shadow: 0 12px 26px -14px rgba(11, 18, 32, 0.85);
+  box-shadow: 0 12px 26px -14px rgba(18, 18, 20, 0.85);
 }
 .nav-item.active i.ph-duotone { color: var(--neo-pill-fg); }
 .nav-item.active::before { display: none; }
-.nav-item.active .nav-count { background: var(--neo-accent-a); color: #04140a; }
+.nav-item.active .nav-count { background: var(--neo-accent-a); color: #160902; }
 .nav-count { border-radius: 999px; }
 
 .sidebar-admin-box {
@@ -388,7 +387,7 @@ html.gate-active .fun-gate { background: transparent; }
     width: calc(var(--sidebar-width) - 14px);
     border: 1px solid var(--neo-glass-border);
     border-radius: 32px;
-    box-shadow: 0 30px 70px -34px rgba(20, 40, 160, 0.55);
+    box-shadow: 0 30px 70px -34px rgba(24, 18, 16, 0.38);
     overflow: hidden;
   }
 }
@@ -399,12 +398,12 @@ html.gate-active .fun-gate { background: transparent; }
   background: var(--neo-pill-bg);
   color: var(--neo-pill-fg);
   border-color: transparent;
-  box-shadow: 0 14px 30px -16px rgba(11, 18, 32, 0.85);
+  box-shadow: 0 14px 30px -16px rgba(18, 18, 20, 0.85);
 }
 .btn-primary:hover:not(:disabled) {
   background: linear-gradient(135deg, var(--neo-accent-a) 0%, var(--neo-accent-b) 100%);
   color: #ffffff;
-  box-shadow: 0 16px 34px -14px rgba(21, 128, 61, 0.8);
+  box-shadow: 0 16px 34px -14px rgba(234, 88, 12, 0.72);
 }
 .btn-secondary,
 .btn-subtle { border-radius: 999px; }
@@ -424,10 +423,10 @@ html.gate-active .fun-gate { background: transparent; }
 .subject-tab-btn.active {
   background: var(--neo-pill-bg);
   color: var(--neo-pill-fg);
-  box-shadow: 0 12px 26px -14px rgba(11, 18, 32, 0.85);
+  box-shadow: 0 12px 26px -14px rgba(18, 18, 20, 0.85);
 }
 .subject-tab-btn.active i.ph-duotone { color: var(--neo-pill-fg); }
-.subject-tab-btn.active .tab-pill-count { background: var(--neo-accent-a); color: #04140a; }
+.subject-tab-btn.active .tab-pill-count { background: var(--neo-accent-a); color: #160902; }
 
 .filter-select { border-radius: 999px; padding-left: 16px; }
 
@@ -474,7 +473,10 @@ html.gate-active .fun-gate { background: transparent; }
 .modal-overlay .modal-box { border-radius: 30px; }
 
 .app-footer { border-top-color: var(--neo-glass-border); }
-.ai-launcher { box-shadow: 0 20px 44px -16px rgba(20, 50, 190, 0.7); }
+.ai-launcher {
+  background: linear-gradient(135deg, var(--neo-accent-a), var(--neo-accent-b));
+  box-shadow: 0 20px 44px -16px rgba(234, 88, 12, 0.68);
+}
 
 /* ---------- 9. ĐIỆN THOẠI ---------- */
 @media (max-width: 900px) {
