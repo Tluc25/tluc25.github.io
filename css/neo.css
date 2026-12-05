@@ -1,36 +1,36 @@
 /* =========================================================
    TLUC25 — GIAO DIỆN "NEO" (css/neo.css)
-   Chủ đề: Volcanic Ember & Carbon (Sáng & Tối)
+   Chủ đề: Emerald Matrix & Chrome (Sáng & Tối)
    ========================================================= */
 
 /* ---------- 1. BIẾN MÀU RIÊNG ---------- */
 :root {
-  --primary: #ea580c;
-  --primary-soft: rgba(249, 115, 22, 0.12);
-  --neo-accent-a: #f97316;
-  --neo-accent-b: #c2410c;
-  --neo-pill-bg: #141416;
-  --neo-pill-fg: #fafaf9;
-  --neo-glass: rgba(255, 250, 247, 0.72);
-  --neo-glass-strong: rgba(255, 252, 250, 0.88);
-  --neo-glass-border: rgba(255, 237, 224, 0.78);
-  --neo-card-shadow: 0 18px 40px -22px rgba(124, 45, 18, 0.28);
+  --primary: #059669;
+  --primary-soft: rgba(16, 185, 129, 0.13);
+  --neo-accent-a: #10b981;
+  --neo-accent-b: #047857;
+  --neo-pill-bg: #091512;
+  --neo-pill-fg: #ecfdf5;
+  --neo-glass: rgba(244, 250, 248, 0.72);
+  --neo-glass-strong: rgba(250, 253, 252, 0.88);
+  --neo-glass-border: rgba(203, 213, 225, 0.75);
+  --neo-card-shadow: 0 18px 40px -22px rgba(6, 78, 59, 0.25);
   --neo-radius-xl: 28px;
 }
 [data-theme="dark"] {
-  --primary: #fb923c;
-  --primary-soft: rgba(251, 146, 60, 0.15);
-  --neo-accent-a: #fb923c;
-  --neo-accent-b: #ea580c;
-  --neo-pill-bg: #fafaf9;
-  --neo-pill-fg: #121214;
-  --neo-glass: rgba(20, 18, 18, 0.68);
-  --neo-glass-strong: rgba(14, 13, 13, 0.86);
-  --neo-glass-border: rgba(251, 146, 60, 0.16);
+  --primary: #34d399;
+  --primary-soft: rgba(52, 211, 153, 0.15);
+  --neo-accent-a: #34d399;
+  --neo-accent-b: #059669;
+  --neo-pill-bg: #e2e8f0;
+  --neo-pill-fg: #04140e;
+  --neo-glass: rgba(8, 16, 14, 0.72);
+  --neo-glass-strong: rgba(6, 12, 11, 0.88);
+  --neo-glass-border: rgba(52, 211, 153, 0.18);
   --neo-card-shadow: 0 18px 44px -22px rgba(0, 0, 0, 0.85);
 }
 
-/* ---------- 2. NỀN GRADIENT + ASCII (do js/neo.js dựng) ---------- */
+/* ---------- 2. NỀN GRADIENT + ASCII ---------- */
 .neo-backdrop {
   position: absolute;
   top: 0;
@@ -41,31 +41,31 @@
   pointer-events: none;
   overflow: hidden;
   background:
-    radial-gradient(56% 40% at 50% 26%, rgba(255, 240, 220, 0.34), transparent 70%),
-    linear-gradient(180deg, #ff7e36 0%, #f9572a 20%, #d9381e 38%, #f2a285 56%, #f5dfd7 74%, #f8f5f2 100%);
+    radial-gradient(56% 40% at 50% 26%, rgba(255, 255, 255, 0.38), transparent 70%),
+    linear-gradient(180deg, #34d399 0%, #10b981 20%, #0d9488 38%, #94a3b8 56%, #dce4e8 74%, #f4f7f6 100%);
   -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 66%, transparent 100%);
   mask-image: linear-gradient(180deg, #000 0%, #000 66%, transparent 100%);
 }
 [data-theme="dark"] .neo-backdrop {
   background:
-    radial-gradient(56% 40% at 50% 28%, rgba(249, 115, 22, 0.36), transparent 70%),
-    linear-gradient(180deg, #1a0b07 0%, #4a1509 24%, #7c220c 40%, #3d1209 58%, #160c0a 76%, #09090b 100%);
+    radial-gradient(56% 40% at 50% 28%, rgba(16, 185, 129, 0.32), transparent 70%),
+    linear-gradient(180deg, #03140e 0%, #063729 24%, #065f46 40%, #0a2922 58%, #071310 76%, #040807 100%);
 }
 .neo-backdrop::after {
   content: "";
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(120, 35, 15, 0.09) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(120, 35, 15, 0.09) 1px, transparent 1px);
+    linear-gradient(rgba(6, 78, 59, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(6, 78, 59, 0.09) 1px, transparent 1px);
   background-size: 46px 46px;
   -webkit-mask-image: linear-gradient(180deg, transparent 42%, #000 78%, transparent 100%);
   mask-image: linear-gradient(180deg, transparent 42%, #000 78%, transparent 100%);
 }
 [data-theme="dark"] .neo-backdrop::after {
   background-image:
-    linear-gradient(rgba(251, 146, 60, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(251, 146, 60, 0.08) 1px, transparent 1px);
+    linear-gradient(rgba(52, 211, 153, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(52, 211, 153, 0.09) 1px, transparent 1px);
 }
 .neo-ascii {
   position: absolute;
@@ -89,7 +89,7 @@ html.gate-active .fun-gate { background: transparent; }
   background: var(--neo-glass-strong);
   border: 1px solid var(--neo-glass-border);
   border-radius: 34px;
-  box-shadow: 0 40px 90px -30px rgba(124, 30, 12, 0.58);
+  box-shadow: 0 40px 90px -30px rgba(6, 78, 59, 0.55);
   -webkit-backdrop-filter: blur(22px) saturate(1.5);
   backdrop-filter: blur(22px) saturate(1.5);
 }
@@ -110,7 +110,7 @@ html.gate-active .fun-gate { background: transparent; }
 .gate-btn-yes {
   background: var(--neo-pill-bg);
   color: var(--neo-pill-fg);
-  box-shadow: 0 14px 30px -14px rgba(18, 18, 20, 0.8);
+  box-shadow: 0 14px 30px -14px rgba(9, 21, 18, 0.8);
 }
 .gate-btn-yes:hover {
   background: linear-gradient(135deg, var(--neo-accent-a), var(--neo-accent-b));
@@ -119,7 +119,7 @@ html.gate-active .fun-gate { background: transparent; }
 }
 .gate-btn-no { border-radius: 999px; }
 
-/* ---------- 3. HERO: Ở GIỮA, QUẢ CẦU, TIÊU ĐỀ CỰC LỚN ---------- */
+/* ---------- 3. HERO ---------- */
 .hero-banner {
   background: transparent !important;
   border: 0 !important;
@@ -141,12 +141,11 @@ html.gate-active .fun-gate { background: transparent; }
 .hero-search-wrap { order: 4; max-width: 760px; }
 .hero-right { order: 5; justify-content: center; }
 
-/* Nhãn nhỏ phía trên tiêu đề */
 .hero-top > div:first-child::before {
-  color: rgba(20, 18, 18, 0.68);
+  color: rgba(9, 21, 18, 0.65);
   margin-bottom: 14px;
 }
-[data-theme="dark"] .hero-top > div:first-child::before { color: #fdba74; }
+[data-theme="dark"] .hero-top > div:first-child::before { color: #6ee7b7; }
 
 .hero-banner .hero-title {
   color: var(--text-primary);
@@ -181,7 +180,7 @@ html.gate-active .fun-gate { background: transparent; }
 }
 .hero-banner.neo-home .hero-desc { font-size: clamp(0.9rem, 1.7vw, 1.3rem); }
 
-/* Ô tìm kiếm dạng viên thuốc kính mờ */
+/* Ô tìm kiếm kính mờ ánh Chrome */
 .hero-banner .hero-search-input {
   min-height: 60px;
   padding-left: 54px;
@@ -190,7 +189,7 @@ html.gate-active .fun-gate { background: transparent; }
   background: var(--neo-glass-strong);
   border: 1px solid var(--neo-glass-border);
   color: var(--text-primary);
-  box-shadow: 0 22px 44px -22px rgba(124, 35, 15, 0.36);
+  box-shadow: 0 22px 44px -22px rgba(6, 78, 59, 0.35);
   -webkit-backdrop-filter: blur(14px) saturate(1.4);
   backdrop-filter: blur(14px) saturate(1.4);
 }
@@ -198,7 +197,7 @@ html.gate-active .fun-gate { background: transparent; }
 .hero-banner .hero-search-input:focus {
   background: var(--neo-glass-strong);
   border-color: var(--neo-accent-a);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--neo-accent-a) 26%, transparent), 0 22px 44px -22px rgba(124, 35, 15, 0.42);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--neo-accent-a) 26%, transparent), 0 22px 44px -22px rgba(6, 78, 59, 0.4);
 }
 .hero-banner .hero-search-wrap i.ph-duotone { left: 22px; color: var(--text-muted); }
 .hero-banner .hero-search-wrap:focus-within i.ph-duotone { color: var(--neo-accent-b); }
@@ -222,7 +221,7 @@ html.gate-active .fun-gate { background: transparent; }
   color: var(--text-primary);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
-  box-shadow: 0 12px 28px -16px rgba(124, 35, 15, 0.34);
+  box-shadow: 0 12px 28px -16px rgba(6, 78, 59, 0.32);
 }
 .hero-banner .btn-secondary:hover:not(:disabled),
 .hero-banner .btn-icon:hover {
@@ -254,7 +253,7 @@ html.gate-active .fun-gate { background: transparent; }
   border: 1px solid var(--neo-glass-border);
   -webkit-backdrop-filter: blur(14px) saturate(1.4);
   backdrop-filter: blur(14px) saturate(1.4);
-  box-shadow: 0 14px 34px -18px rgba(124, 35, 15, 0.42);
+  box-shadow: 0 14px 34px -18px rgba(6, 78, 59, 0.38);
   text-align: left;
 }
 .neo-ticker-badge {
@@ -315,18 +314,18 @@ html.gate-active .fun-gate { background: transparent; }
   to { transform: translateX(-50%); }
 }
 
-/* ---------- 5. ẢNH MÈO TRÒN Ở GIỮA ---------- */
+/* ---------- 5. ẢNH MÈO TRÒN Ở GIỮA (VIỀN CHROME BẠC) ---------- */
 .neo-orb {
   order: 1;
   position: relative;
   width: clamp(150px, 19vw, 214px);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: #121110;
+  background: #091210;
   box-shadow:
-    0 0 0 1px rgba(255, 237, 213, 0.4),
-    0 0 0 9px rgba(249, 115, 22, 0.16),
-    0 34px 80px -24px rgba(130, 32, 12, 0.72);
+    0 0 0 2px rgba(226, 232, 240, 0.75),
+    0 0 0 9px rgba(16, 185, 129, 0.16),
+    0 34px 80px -24px rgba(6, 78, 59, 0.75);
   animation: neoFloat 7s ease-in-out infinite;
 }
 .neo-orb img {
@@ -342,7 +341,7 @@ html.gate-active .fun-gate { background: transparent; }
   50% { transform: translateY(-9px); }
 }
 
-/* ---------- 6. THANH BÊN: KÍNH MỜ NỔI, NÚT VIÊN THUỐC ---------- */
+/* ---------- 6. THANH BÊN ---------- */
 .sidebar {
   background: var(--neo-glass);
   -webkit-backdrop-filter: blur(22px) saturate(1.5);
@@ -355,7 +354,7 @@ html.gate-active .fun-gate { background: transparent; }
   border-radius: 999px;
   background: var(--neo-glass-strong);
   border: 1px solid var(--neo-glass-border);
-  box-shadow: 0 10px 24px -16px rgba(124, 35, 15, 0.34);
+  box-shadow: 0 10px 24px -16px rgba(6, 78, 59, 0.32);
 }
 .sidebar .brand-mark {
   border-radius: 50%;
@@ -369,11 +368,11 @@ html.gate-active .fun-gate { background: transparent; }
   background: var(--neo-pill-bg);
   color: var(--neo-pill-fg);
   font-weight: 700;
-  box-shadow: 0 12px 26px -14px rgba(18, 18, 20, 0.85);
+  box-shadow: 0 12px 26px -14px rgba(9, 21, 18, 0.85);
 }
 .nav-item.active i.ph-duotone { color: var(--neo-pill-fg); }
 .nav-item.active::before { display: none; }
-.nav-item.active .nav-count { background: var(--neo-accent-a); color: #160902; }
+.nav-item.active .nav-count { background: var(--neo-accent-a); color: #04140e; }
 .nav-count { border-radius: 999px; }
 
 .sidebar-admin-box {
@@ -387,7 +386,7 @@ html.gate-active .fun-gate { background: transparent; }
     width: calc(var(--sidebar-width) - 14px);
     border: 1px solid var(--neo-glass-border);
     border-radius: 32px;
-    box-shadow: 0 30px 70px -34px rgba(24, 18, 16, 0.38);
+    box-shadow: 0 30px 70px -34px rgba(15, 23, 42, 0.34);
     overflow: hidden;
   }
 }
@@ -398,12 +397,12 @@ html.gate-active .fun-gate { background: transparent; }
   background: var(--neo-pill-bg);
   color: var(--neo-pill-fg);
   border-color: transparent;
-  box-shadow: 0 14px 30px -16px rgba(18, 18, 20, 0.85);
+  box-shadow: 0 14px 30px -16px rgba(9, 21, 18, 0.85);
 }
 .btn-primary:hover:not(:disabled) {
   background: linear-gradient(135deg, var(--neo-accent-a) 0%, var(--neo-accent-b) 100%);
   color: #ffffff;
-  box-shadow: 0 16px 34px -14px rgba(234, 88, 12, 0.72);
+  box-shadow: 0 16px 34px -14px rgba(5, 150, 105, 0.72);
 }
 .btn-secondary,
 .btn-subtle { border-radius: 999px; }
@@ -423,10 +422,10 @@ html.gate-active .fun-gate { background: transparent; }
 .subject-tab-btn.active {
   background: var(--neo-pill-bg);
   color: var(--neo-pill-fg);
-  box-shadow: 0 12px 26px -14px rgba(18, 18, 20, 0.85);
+  box-shadow: 0 12px 26px -14px rgba(9, 21, 18, 0.85);
 }
 .subject-tab-btn.active i.ph-duotone { color: var(--neo-pill-fg); }
-.subject-tab-btn.active .tab-pill-count { background: var(--neo-accent-a); color: #160902; }
+.subject-tab-btn.active .tab-pill-count { background: var(--neo-accent-a); color: #04140e; }
 
 .filter-select { border-radius: 999px; padding-left: 16px; }
 
@@ -475,7 +474,7 @@ html.gate-active .fun-gate { background: transparent; }
 .app-footer { border-top-color: var(--neo-glass-border); }
 .ai-launcher {
   background: linear-gradient(135deg, var(--neo-accent-a), var(--neo-accent-b));
-  box-shadow: 0 20px 44px -16px rgba(234, 88, 12, 0.68);
+  box-shadow: 0 20px 44px -16px rgba(5, 150, 105, 0.68);
 }
 
 /* ---------- 9. ĐIỆN THOẠI ---------- */
