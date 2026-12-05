@@ -81,8 +81,8 @@
         var band = Math.max(0, 1 - Math.pow(Math.abs(fy - 0.30) / 0.62, 1.6));
         if (band <= 0.02) continue;
         ctx.fillStyle = dark
-          ? 'rgb(147,197,253)'
-          : (fy < 0.5 ? 'rgb(255,255,255)' : 'rgb(37,56,160)');
+          ? 'rgb(251,146,60)'
+          : (fy < 0.5 ? 'rgb(255,247,237)' : 'rgb(154,42,18)');
         for (var x = 0; x < cols; x++) {
           var s = seeds[y * cols + x];
           var wave = 0.5 + 0.5 * Math.sin(x * 0.11 + tt * 3.2 + y * 0.17 + Math.sin(tt + y * 0.3) * 1.6);
