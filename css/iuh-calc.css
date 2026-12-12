@@ -1,15 +1,16 @@
 /* =========================================================
    TÍNH ĐIỂM IUH — TLUC25 NEO THEME (.iuh-calc-*)
    Tự động đồng bộ màu chủ đạo (--primary / --primary-gradient)
-   và chế độ Sáng/Tối từ theme hiện tại của Tluc25
+   và chế độ Sáng/Tối cho cả trang chính lẫn Popup kết quả
    ========================================================= */
 
-.iuh-calc-root {
-  --ic-accent: var(--primary, #4f46e5);
-  --ic-accent-hover: var(--primary-hover, #4338ca);
-  --ic-accent-text: var(--primary-text, #4338ca);
-  --ic-accent-soft: var(--primary-soft, rgba(79, 70, 229, 0.12));
-  --ic-accent-grad: var(--primary-gradient, linear-gradient(135deg, #4f46e5 0%, #0891b2 100%));
+.iuh-calc-root,
+.iuh-calc-modal-overlay {
+  --ic-accent: var(--primary, #059669);
+  --ic-accent-hover: var(--primary-hover, #047857);
+  --ic-accent-text: var(--primary-text, #047857);
+  --ic-accent-soft: var(--primary-soft, rgba(5, 150, 105, 0.12));
+  --ic-accent-grad: var(--primary-gradient, linear-gradient(135deg, #059669 0%, #0891b2 100%));
   --ic-surface: var(--bg-surface, #ffffff);
   --ic-app: var(--bg-app, #f4f6fb);
   --ic-subtle: var(--bg-subtle, #eef2f7);
@@ -20,15 +21,25 @@
   --ic-text-2: var(--text-secondary, #334155);
   --ic-muted: var(--text-muted, #64748b);
   --ic-success: var(--success, #047857);
-  --ic-success-soft: var(--success-soft, rgba(4, 120, 87, 0.12));
+  --ic-success-soft: var(--success-soft, rgba(4, 120, 87, 0.13));
   --ic-warning: var(--warning, #b45309);
-  --ic-warning-soft: var(--warning-soft, rgba(245, 158, 11, 0.14));
+  --ic-warning-soft: var(--warning-soft, rgba(245, 158, 11, 0.15));
   --ic-danger: var(--danger, #dc2626);
   --ic-danger-text: var(--danger-text, #b91c1c);
-  --ic-danger-soft: var(--danger-soft, rgba(220, 38, 38, 0.12));
+  --ic-danger-soft: var(--danger-soft, rgba(220, 38, 38, 0.13));
+  --ic-modal-surface: #ffffff;
+  --ic-modal-panel: #f1f5f9;
   --ic-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --ic-ui: "Be Vietnam Pro", var(--font-ui, "Inter", sans-serif);
+}
 
+[data-theme="dark"] .iuh-calc-root,
+[data-theme="dark"] .iuh-calc-modal-overlay {
+  --ic-modal-surface: #111827;
+  --ic-modal-panel: #1e293b;
+}
+
+.iuh-calc-root {
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -42,7 +53,7 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* ---------- Thanh chuyển chế độ dạng thanh trượt (Segmented Bar) ---------- */
+/* ---------- Thanh chuyển chế độ dạng thanh trượt ---------- */
 .iuh-calc-topbar {
   display: flex;
   align-items: center;
@@ -124,7 +135,7 @@
   animation: iuhCalcEnter 180ms ease both;
 }
 
-/* ---------- Bố cục 2 cột cho Tab Môn học ---------- */
+/* ---------- Bố cục 2 cột cho Tab Môn học & Tích lũy ---------- */
 .iuh-calc-split {
   display: grid;
   grid-template-columns: minmax(0, 1.65fr) minmax(290px, 0.95fr);
@@ -140,7 +151,7 @@
   top: 18px;
 }
 
-/* ---------- Khung thẻ đồng bộ Tluc25 (viền sắc, thanh nhấn trên cùng) ---------- */
+/* ---------- Khung thẻ đồng bộ Tluc25 ---------- */
 .iuh-calc-card {
   position: relative;
   background: var(--ic-surface);
@@ -206,7 +217,6 @@
   gap: 16px;
 }
 
-/* Badge nhận diện loại học phần */
 .iuh-calc-mode-pill {
   display: inline-flex;
   align-items: center;
@@ -222,7 +232,7 @@
   white-space: nowrap;
 }
 
-/* ---------- Nhóm ô nhập liệu sạch, tương phản cao ---------- */
+/* ---------- Nhóm ô nhập liệu ---------- */
 .iuh-calc-section-label {
   display: flex;
   align-items: center;
@@ -401,7 +411,7 @@
   min-height: 38px;
 }
 
-/* ---------- Cột phải: Công thức & Quy chế dạng kỹ thuật ---------- */
+/* ---------- Cột phải: Công thức & Quy chế ---------- */
 .iuh-calc-formula-list {
   display: flex;
   flex-direction: column;
@@ -491,7 +501,7 @@
   color: var(--ic-warning);
 }
 
-/* ---------- Nút bấm đồng bộ Tluc25 ---------- */
+/* ---------- Nút bấm ---------- */
 .iuh-calc-actions {
   display: flex;
   align-items: center;
@@ -522,7 +532,7 @@
 .iuh-calc-btn-primary {
   background: var(--ic-accent);
   color: #ffffff;
-  box-shadow: 0 6px 16px color-mix(in srgb, var(--ic-accent) 30%, transparent);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--ic-accent) 32%, transparent);
 }
 
 .iuh-calc-btn-primary:hover {
@@ -668,6 +678,7 @@
   overflow-x: auto;
   border: 1px solid var(--ic-border);
   border-radius: 11px;
+  background: var(--ic-modal-surface);
 }
 
 .iuh-calc-table {
@@ -689,7 +700,7 @@
   font-weight: 700;
   text-transform: uppercase;
   color: var(--ic-muted);
-  background: var(--ic-app);
+  background: var(--ic-modal-panel);
 }
 
 .iuh-calc-table tr:last-child td { border-bottom: none; }
@@ -699,18 +710,20 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- Popup Kết quả phong cách Dashboard Tluc25 ---------- */
+/* ---------- Popup Kết quả Sắc Nét (nền đặc 100%, không mờ đục) ---------- */
 .iuh-calc-modal-overlay {
   position: fixed;
   inset: 0;
-  z-index: 160;
-  background: rgba(9, 13, 24, 0.64);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  z-index: 200;
+  background: rgba(15, 23, 42, 0.62);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
   display: none;
   align-items: center;
   justify-content: center;
   padding: 16px;
+  font-family: var(--ic-ui);
+  color: var(--ic-text);
 }
 
 .iuh-calc-modal-overlay.is-open {
@@ -723,11 +736,11 @@
   max-width: 560px;
   max-height: 90vh;
   max-height: 90dvh;
-  background: var(--ic-surface);
+  background: var(--ic-modal-surface);
   border: 1px solid var(--ic-border-strong);
   border-radius: 18px;
   overflow: hidden;
-  box-shadow: var(--shadow-lg, 0 24px 60px rgba(0, 0, 0, 0.35));
+  box-shadow: 0 25px 60px -12px rgba(0, 0, 0, 0.42), 0 0 0 1px rgba(255, 255, 255, 0.06);
   display: flex;
   flex-direction: column;
   animation: iuhCalcPop 190ms cubic-bezier(0.2, 0, 0, 1) both;
@@ -752,7 +765,8 @@
 }
 
 .iuh-calc-modal-head {
-  padding: 16px 20px 14px;
+  padding: 18px 20px 14px;
+  background: var(--ic-modal-surface);
   border-bottom: 1px solid var(--ic-border);
   display: flex;
   align-items: center;
@@ -781,33 +795,35 @@
 }
 
 .iuh-calc-modal-title {
-  font-size: 1.08rem;
+  font-size: 1.12rem;
   font-weight: 800;
   color: var(--ic-text);
 }
 
 .iuh-calc-modal-close {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  color: var(--ic-muted);
-  background: var(--ic-subtle);
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  color: var(--ic-text-2);
+  background: var(--ic-modal-panel);
   border: 1px solid var(--ic-border);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-size: 1.1rem;
   cursor: pointer;
-  transition: background-color 140ms ease, color 140ms ease;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
 }
 
 .iuh-calc-modal-close:hover {
   background: var(--ic-hover);
+  border-color: var(--ic-border-strong);
   color: var(--ic-text);
 }
 
 .iuh-calc-modal-body {
   padding: 20px;
+  background: var(--ic-modal-surface);
   overflow-y: auto;
   display: flex;
   flex-direction: column;
@@ -822,7 +838,7 @@
   align-items: center;
   padding: 18px;
   border-radius: 14px;
-  background: var(--ic-app);
+  background: var(--ic-modal-panel);
   border: 1px solid var(--ic-border);
 }
 
@@ -845,20 +861,22 @@
 .iuh-calc-ring-track {
   fill: none;
   stroke: var(--ic-border-strong);
-  stroke-width: 8;
-  opacity: 0.45;
+  stroke-width: 9;
+  opacity: 0.55;
 }
 
 .iuh-calc-ring-fill {
   fill: none;
   stroke: var(--ic-accent);
-  stroke-width: 8;
+  stroke-width: 9;
   stroke-linecap: round;
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--ic-accent) 42%, transparent));
   transition: stroke-dashoffset 420ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 .iuh-calc-modal.is-fail .iuh-calc-ring-fill {
   stroke: var(--ic-danger);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--ic-danger) 42%, transparent));
 }
 
 .iuh-calc-ring-center {
@@ -873,7 +891,7 @@
 
 .iuh-calc-ring-val {
   font-family: var(--ic-mono);
-  font-size: 2rem;
+  font-size: 2.05rem;
   font-weight: 800;
   line-height: 1.05;
   letter-spacing: -0.03em;
@@ -915,17 +933,17 @@
 .iuh-calc-status-stamp.is-pass {
   background: var(--ic-success-soft);
   color: var(--ic-success);
-  border: 1px solid color-mix(in srgb, var(--ic-success) 35%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ic-success) 38%, transparent);
 }
 
 .iuh-calc-status-stamp.is-fail {
   background: var(--ic-danger-soft);
   color: var(--ic-danger-text);
-  border: 1px solid color-mix(in srgb, var(--ic-danger) 35%, transparent);
+  border: 1px solid color-mix(in srgb, var(--ic-danger) 38%, transparent);
 }
 
 .iuh-calc-score-headline {
-  font-size: 1.25rem;
+  font-size: 1.28rem;
   font-weight: 800;
   line-height: 1.25;
   color: var(--ic-text);
@@ -944,13 +962,13 @@
 }
 
 .iuh-calc-metric-box {
-  background: var(--ic-surface);
+  background: var(--ic-modal-surface);
   border: 1px solid var(--ic-border);
   border-radius: 10px;
-  padding: 9px 11px;
+  padding: 10px 12px;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
 }
 
 .iuh-calc-metric-k {
@@ -963,7 +981,7 @@
 
 .iuh-calc-metric-v {
   font-family: var(--ic-mono);
-  font-size: 1.1rem;
+  font-size: 1.15rem;
   font-weight: 800;
   color: var(--ic-accent-text);
 }
@@ -975,23 +993,23 @@
 .iuh-calc-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 7px;
 }
 
 .iuh-calc-chip {
   font-family: var(--ic-mono);
-  font-size: 0.75rem;
+  font-size: 0.76rem;
   font-weight: 600;
-  padding: 4px 10px;
+  padding: 5px 11px;
   border-radius: 999px;
-  background: var(--ic-subtle);
+  background: var(--ic-modal-panel);
   color: var(--ic-text-2);
   border: 1px solid var(--ic-border);
 }
 
 .iuh-calc-badge-inline {
   display: inline-block;
-  padding: 2px 8px;
+  padding: 3px 9px;
   border-radius: 6px;
   font-family: var(--ic-mono);
   font-size: 0.75rem;
@@ -1009,9 +1027,9 @@
 }
 
 .iuh-calc-modal-foot {
-  padding: 12px 20px 16px;
+  padding: 13px 20px 16px;
   border-top: 1px solid var(--ic-border);
-  background: var(--ic-app);
+  background: var(--ic-modal-panel);
   display: flex;
   justify-content: flex-end;
   flex-shrink: 0;
