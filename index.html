@@ -1653,12 +1653,16 @@
   <link rel="stylesheet" href="css/upgrade.css?v=1" />
   <!-- Giao diện NEO (nền ASCII, hero mới). Muốn quay về như cũ: xóa dòng này và dòng js/neo.js bên dưới -->
   <link rel="stylesheet" href="css/neo.css?v=1" />
+  <!-- Tính điểm IUH -->
+  <link rel="stylesheet" href="css/iuh-calc.css?v=1" />
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script defer src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
   <script defer src="js/motion.js"></script>
   <script defer src="js/upgrade.js?v=1"></script>
   <script defer src="js/neo.js?v=1"></script>
+  <script defer src="js/iuh-calc-core.js?v=1"></script>
+  <script defer src="js/iuh-calc-ui.js?v=1"></script>
 </head>
 <body>
   <!-- ==================== CỔNG CÂU HỎI VUI ==================== -->
@@ -1729,6 +1733,12 @@
                 <i class="ph-duotone ph-list-checks" aria-hidden="true"></i>
                 <span class="nav-label">Bài Azota chưa làm</span>
                 <span class="nav-count" id="navTodoCount">0</span>
+              </a>
+            </li>
+            <li>
+              <a href="#/tinh-diem" class="nav-item" data-route="calc">
+                <i class="ph-duotone ph-calculator" aria-hidden="true"></i>
+                <span class="nav-label">Tính điểm</span>
               </a>
             </li>
           </ul>
@@ -1823,6 +1833,9 @@
 
         <!-- Thẻ được mở trực tiếp từ link chia sẻ (#/link/id hoặc #/file/id) -->
         <section id="sharedItemSection" class="section-block" style="display:none;"></section>
+
+        <!-- Trang Tính điểm IUH (#/tinh-diem) -->
+        <section id="iuhCalcSection" class="iuh-calc-root" style="display:none;" aria-label="Tính điểm IUH"></section>
 
         <!-- Thống kê công khai (hiện ở trang chủ) -->
         <section id="homeStatsSection" class="stats-grid" aria-label="Thống kê kho tài liệu">
@@ -2678,7 +2691,7 @@
       function updateAdminActionButtons() {
         const addLinkBtn = document.getElementById('openAddLinkBtn');
         const addFileBtn = document.getElementById('openAddFileBtn');
-        if (!state.isAdmin) {
+        if (!state.isAdmin || state.route.mode === 'calc') {
           addLinkBtn.style.display = 'none';
           addFileBtn.style.display = 'none';
           return;
@@ -2997,7 +3010,7 @@
       }
 
       /* =========================================================
-         ĐỊNH TUYẾN HASH (HỖ TRỢ #/mon/<slug>/tai-lieu & /on-tap)
+         ĐỊNH TUYẾN HASH (HỖ TRỢ #/mon/<slug>/tai-lieu, /on-tap & #/tinh-diem)
          ========================================================= */
       function parseHashRoute() {
         const hash = (location.hash || '#/').replace(/^#/, '');
@@ -3014,6 +3027,7 @@
         }
         if (parts[0] === 'yeu-thich') return { mode: 'fav', subjectSlug: null, tab: 'tai-lieu', sharedKind: null, sharedId: null };
         if (parts[0] === 'chua-lam') return { mode: 'todo', subjectSlug: null, tab: 'on-tap', sharedKind: null, sharedId: null };
+        if (parts[0] === 'tinh-diem') return { mode: 'calc', subjectSlug: null, tab: 'tai-lieu', sharedKind: null, sharedId: null };
         if ((parts[0] === 'link' || parts[0] === 'file') && parts[1]) {
           return { mode: 'home', subjectSlug: null, tab: 'tai-lieu', sharedKind: parts[0], sharedId: parts[1] };
         }
@@ -3087,8 +3101,46 @@
         const shareSubjBtn = document.getElementById('shareSubjectBtn');
         const headingEl = document.getElementById('catalogHeading');
         const heroTitle = document.getElementById('heroTitle');
+        const heroDesc = document.getElementById('heroDesc');
+        const heroSearchWrap = document.querySelector('.hero-search-wrap');
         const tabsBar = document.getElementById('subjectTabsBar');
         const homeStats = document.getElementById('homeStatsSection');
+        const filterBar = document.querySelector('.filter-bar');
+        const catalogContainer = document.getElementById('catalogContainer');
+        const loadMoreWrap = document.getElementById('loadMoreWrap');
+        const calcSection = document.getElementById('iuhCalcSection');
+
+        if (state.route.mode === 'calc') {
+          heroTitle.textContent = 'Tính điểm IUH';
+          heroDesc.textContent = 'Tính điểm học phần, GPA học kì và GPA tích lũy theo quy chế IUH';
+          document.title = 'Tính điểm IUH — ' + CFG.SITE_NAME;
+
+          if (heroSearchWrap) heroSearchWrap.style.display = 'none';
+          tabsBar.style.display = 'none';
+          shareSubjBtn.style.display = 'none';
+          homeStats.style.display = 'none';
+          document.getElementById('sharedItemSection').style.display = 'none';
+          document.getElementById('personalProgressPanel').style.display = 'none';
+          document.getElementById('trendingSection').style.display = 'none';
+          document.getElementById('featuredSection').style.display = 'none';
+          document.getElementById('recentSection').style.display = 'none';
+          if (filterBar) filterBar.style.display = 'none';
+          catalogContainer.style.display = 'none';
+          loadMoreWrap.style.display = 'none';
+
+          if (calcSection) {
+            calcSection.style.display = 'flex';
+            if (window.IUHCalcUI) window.IUHCalcUI.mount('iuhCalcSection');
+          }
+          return;
+        }
+
+        // Rời trang Tính điểm -> hiện lại đầy đủ các khối của Tluc25
+        if (calcSection) calcSection.style.display = 'none';
+        if (heroSearchWrap) heroSearchWrap.style.display = 'flex';
+        if (filterBar) filterBar.style.display = 'flex';
+        catalogContainer.style.display = '';
+        heroDesc.textContent = CFG.SITE_TAGLINE;
 
         if (state.route.mode === 'subject') {
           const subj = getSubjectBySlug(state.route.subjectSlug);
@@ -3169,7 +3221,7 @@
 
         const panel = document.getElementById('personalProgressPanel');
         const grid = document.getElementById('subjectProgressGrid');
-        if (state.subjects.length === 0 || state.route.mode === 'subject') {
+        if (state.subjects.length === 0 || state.route.mode === 'subject' || state.route.mode === 'calc') {
           panel.style.display = 'none';
           return;
         }
@@ -3328,6 +3380,8 @@
       }
 
       function renderAllCardSections() {
+        if (state.route.mode === 'calc') return;
+
         const isCleanHome = state.route.mode === 'home' && !state.filters.query.trim() && state.filters.type === 'all';
 
         const trendSec = document.getElementById('trendingSection');
@@ -4355,6 +4409,10 @@
         initFunGate();
         initAIChatWidget();
         bindEvents();
+
+        if (parseHashRoute().mode === 'calc') {
+          handleRouteChange();
+        }
 
         if (initSupabaseClient()) {
           await checkAdminSession();
