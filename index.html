@@ -38,7 +38,7 @@
       // Chữ lớn ở giữa trang chủ
       HOME_TITLE: 'TLucdepzai',
       BRAND_SUBTITLE: 'IUHER ',
-      SITE_TAGLINE: 'Kho link Azota và tài liệu ôn bài của TanLuc',
+      SITE_TAGLINE: 'K22 TỰ ĐỘNG HOÁ - DHDKTD22D',
       CONTACT_LABEL: 'Góp ý hoặc báo link hỏng:',
       CONTACT_PHONE: '0384199820',
       CONTACT_URL: 'tel:0384199820',
@@ -1655,6 +1655,47 @@
   <link rel="stylesheet" href="css/neo.css?v=1" />
   <!-- Tính điểm IUH -->
   <link rel="stylesheet" href="css/iuh-calc.css?v=1" />
+  <style>
+    /* Nút Tính điểm GPA màu NEO nổi bật */
+    #quickNavList .nav-item.nav-calc-neo {
+      margin-top: 6px;
+      background: linear-gradient(135deg, #7c3aed 0%, #ec4899 100%) !important;
+      color: #ffffff !important;
+      font-weight: 700 !important;
+      border: 1px solid rgba(255, 255, 255, 0.25) !important;
+      box-shadow: 0 6px 16px -4px rgba(124, 58, 237, 0.52), 0 0 0 1px rgba(236, 72, 153, 0.28) !important;
+      transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
+    }
+
+    #quickNavList .nav-item.nav-calc-neo i.ph-duotone {
+      color: #fde047 !important;
+    }
+
+    #quickNavList .nav-item.nav-calc-neo:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+      box-shadow: 0 8px 22px -4px rgba(236, 72, 153, 0.62) !important;
+    }
+
+    #quickNavList .nav-item.nav-calc-neo.active {
+      background: linear-gradient(135deg, #6d28d9 0%, #db2777 100%) !important;
+      box-shadow: 0 0 0 2.5px rgba(236, 72, 153, 0.45), 0 8px 20px -4px rgba(109, 40, 217, 0.65) !important;
+    }
+
+    #quickNavList .nav-item.nav-calc-neo.active::before {
+      display: none !important;
+    }
+
+    .nav-neo-tag {
+      font-size: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+  </style>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script defer src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
@@ -1713,7 +1754,7 @@
       <div class="sidebar-scroll">
         <div>
           <div class="sidebar-section-title">Khám phá</div>
-          <ul class="nav-list" id="quickNavList">
+         <ul class="nav-list" id="quickNavList">
             <li>
               <a href="#/" class="nav-item active" data-route="home">
                 <i class="ph-duotone ph-house" aria-hidden="true"></i>
@@ -1729,13 +1770,13 @@
               </a>
             </li>
             <li>
-              <a href="#/chua-lam" class="nav-item" data-route="todo">
-                <i class="ph-duotone ph-list-checks" aria-hidden="true"></i>
-                <span class="nav-label">Bài Azota chưa làm</span>
-                <span class="nav-count" id="navTodoCount">0</span>
+              <a href="#/tinh-diem" class="nav-item nav-calc-neo" data-route="calc">
+                <i class="ph-duotone ph-calculator" aria-hidden="true"></i>
+                <span class="nav-label">Tính điểm GPA</span>
+                <span class="nav-neo-tag">HOT</span>
               </a>
             </li>
-            <li>
+          </ul>
               <a href="#/tinh-diem" class="nav-item" data-route="calc">
                 <i class="ph-duotone ph-calculator" aria-hidden="true"></i>
                 <span class="nav-label">Tính điểm</span>
@@ -1793,7 +1834,7 @@
           <div class="hero-top">
             <div>
               <h1 class="hero-title" id="heroTitle">TLucdepzai</h1>
-              <p class="hero-desc" id="heroDesc">Kho link Azota và tài liệu ôn bài của TanLuc</p>
+              <p class="hero-desc" id="heroDesc">K22 TỰ ĐỘNG HOÁ - DHDKTD22D</p>
             </div>
             <div class="hero-right">
               <button id="shareSubjectBtn" class="btn btn-secondary" style="display:none;">
@@ -2216,15 +2257,13 @@
   </div>
 
   <!-- ==================== THANH ĐIỀU HƯỚNG DƯỚI (CHỈ HIỆN TRÊN ĐIỆN THOẠI) ==================== -->
-  <nav id="upBottomNav" class="up-bottom-nav" aria-label="Điều hướng nhanh">
+ <nav id="upBottomNav" class="up-bottom-nav" aria-label="Điều hướng nhanh">
     <a href="#/" data-up-route="home"><i class="ph-duotone ph-house" aria-hidden="true"></i><span>Trang chủ</span></a>
     <a href="#/yeu-thich" data-up-route="fav"><i class="ph-duotone ph-heart" aria-hidden="true"></i><span>Yêu thích</span></a>
-    <a href="#/chua-lam" data-up-route="todo"><i class="ph-duotone ph-list-checks" aria-hidden="true"></i><span>Chưa làm</span></a>
+    <a href="#/tinh-diem" data-up-route="calc"><i class="ph-duotone ph-calculator" aria-hidden="true"></i><span>Tính GPA</span></a>
     <button type="button" id="upBottomSubjects" data-up-route="subject" aria-label="Mở danh sách môn học"><i class="ph-duotone ph-books" aria-hidden="true"></i><span>Môn học</span></button>
   </nav>
-
   <div id="toastContainer" class="toast-container" aria-live="polite"></div>
-
   <script>
     (function () {
       'use strict';
@@ -3217,8 +3256,8 @@
         const favCount = Object.keys(state.guestPrefs.favItems).length;
         const todoCount = state.subjectLinkMap.filter(function (l) { return !isLinkDone(l.id); }).length;
         document.getElementById('navFavCount').textContent = favCount;
-        document.getElementById('navTodoCount').textContent = todoCount;
-
+        const navTodoEl = document.getElementById('navTodoCount');
+        if (navTodoEl) navTodoEl.textContent = todoCount;
         const panel = document.getElementById('personalProgressPanel');
         const grid = document.getElementById('subjectProgressGrid');
         if (state.subjects.length === 0 || state.route.mode === 'subject' || state.route.mode === 'calc') {
