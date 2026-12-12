@@ -1,106 +1,83 @@
 /* =========================================================
-   TÍNH ĐIỂM IUH — SCOPED STYLES (.iuh-calc-*)
-   Tương thích Light/Dark mode của Tluc25, không ảnh hưởng CSS cũ
+   TÍNH ĐIỂM IUH — TLUC25 NEO THEME (.iuh-calc-*)
+   Tự động đồng bộ màu chủ đạo (--primary / --primary-gradient)
+   và chế độ Sáng/Tối từ theme hiện tại của Tluc25
    ========================================================= */
 
 .iuh-calc-root {
-  --ic-grad: linear-gradient(135deg, #2563eb 0%, #4f46e5 55%, #7c3aed 100%);
-  --ic-grad-fail: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  --ic-accent: var(--primary, #4f46e5);
+  --ic-accent-hover: var(--primary-hover, #4338ca);
+  --ic-accent-text: var(--primary-text, #4338ca);
+  --ic-accent-soft: var(--primary-soft, rgba(79, 70, 229, 0.12));
+  --ic-accent-grad: var(--primary-gradient, linear-gradient(135deg, #4f46e5 0%, #0891b2 100%));
   --ic-surface: var(--bg-surface, #ffffff);
   --ic-app: var(--bg-app, #f4f6fb);
   --ic-subtle: var(--bg-subtle, #eef2f7);
+  --ic-hover: var(--bg-hover, #e2e8f0);
   --ic-border: var(--border-color, #e2e8f0);
   --ic-border-strong: var(--border-strong, #cbd5e1);
   --ic-text: var(--text-primary, #0f172a);
   --ic-text-2: var(--text-secondary, #334155);
   --ic-muted: var(--text-muted, #64748b);
-
-  /* Tông thẻ dịu (Light mode) */
-  --ic-lavender-bg: #f3f2ff;
-  --ic-lavender-border: #e0deff;
-  --ic-blue-bg: #f0f6ff;
-  --ic-blue-border: #dbeafe;
-  --ic-blue-ink: #1d4ed8;
-  --ic-cyan-bg: #ecfeff;
-  --ic-cyan-border: #cffafe;
-  --ic-cyan-ink: #0e7490;
-  --ic-green-bg: #ecfdf5;
-  --ic-green-border: #bbf7d0;
-  --ic-green-ink: #047857;
-  --ic-purple-bg: #faf5ff;
-  --ic-purple-border: #e9d5ff;
-  --ic-purple-ink: #7e22ce;
-  --ic-yellow-bg: #fefce8;
-  --ic-yellow-border: #fde68a;
-  --ic-yellow-ink: #854d0e;
-  --ic-red-bg: #fef2f2;
-  --ic-red-border: #fecaca;
-  --ic-red-ink: #b91c1c;
+  --ic-success: var(--success, #047857);
+  --ic-success-soft: var(--success-soft, rgba(4, 120, 87, 0.12));
+  --ic-warning: var(--warning, #b45309);
+  --ic-warning-soft: var(--warning-soft, rgba(245, 158, 11, 0.14));
+  --ic-danger: var(--danger, #dc2626);
+  --ic-danger-text: var(--danger-text, #b91c1c);
+  --ic-danger-soft: var(--danger-soft, rgba(220, 38, 38, 0.12));
+  --ic-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ic-ui: "Be Vietnam Pro", var(--font-ui, "Inter", sans-serif);
 
   display: flex;
   flex-direction: column;
   gap: 18px;
-  font-family: var(--font-body, "Roboto", sans-serif);
+  font-family: var(--ic-ui);
   color: var(--ic-text);
-  animation: iuhCalcFadeUp 220ms ease both;
+  animation: iuhCalcEnter 200ms cubic-bezier(0.2, 0, 0, 1) both;
 }
 
-[data-theme="dark"] .iuh-calc-root {
-  --ic-lavender-bg: rgba(99, 102, 241, 0.14);
-  --ic-lavender-border: rgba(129, 140, 248, 0.28);
-  --ic-blue-bg: rgba(59, 130, 246, 0.11);
-  --ic-blue-border: rgba(96, 165, 250, 0.25);
-  --ic-blue-ink: #93c5fd;
-  --ic-cyan-bg: rgba(6, 182, 212, 0.11);
-  --ic-cyan-border: rgba(34, 211, 238, 0.25);
-  --ic-cyan-ink: #67e8f9;
-  --ic-green-bg: rgba(16, 185, 129, 0.11);
-  --ic-green-border: rgba(52, 211, 153, 0.26);
-  --ic-green-ink: #6ee7b7;
-  --ic-purple-bg: rgba(168, 85, 247, 0.12);
-  --ic-purple-border: rgba(192, 132, 252, 0.26);
-  --ic-purple-ink: #d8b4fe;
-  --ic-yellow-bg: rgba(245, 158, 11, 0.11);
-  --ic-yellow-border: rgba(251, 191, 36, 0.28);
-  --ic-yellow-ink: #fcd34d;
-  --ic-red-bg: rgba(239, 68, 68, 0.13);
-  --ic-red-border: rgba(248, 113, 113, 0.3);
-  --ic-red-ink: #fca5a5;
-}
-
-@keyframes iuhCalcFadeUp {
+@keyframes iuhCalcEnter {
   from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* ---------- Thanh 3 Tab: Môn học | Học kì | Tích lũy ---------- */
+/* ---------- Thanh chuyển chế độ dạng thanh trượt (Segmented Bar) ---------- */
+.iuh-calc-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
 .iuh-calc-tabs {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px;
-  padding: 5px;
+  display: inline-grid;
+  grid-template-columns: repeat(3, minmax(120px, 1fr));
+  gap: 4px;
+  padding: 4px;
   background: var(--ic-surface);
   border: 1px solid var(--ic-border);
-  border-radius: 14px;
-  box-shadow: var(--shadow-xs, 0 1px 2px rgba(15, 23, 42, 0.04));
+  border-radius: 12px;
+  box-shadow: var(--shadow-xs, 0 1px 2px rgba(0, 0, 0, 0.04));
 }
 
 .iuh-calc-tab-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 9px 12px;
-  border-radius: 10px;
-  font-family: var(--font-ui, "Inter", sans-serif);
-  font-size: 0.9rem;
+  gap: 7px;
+  min-height: 40px;
+  padding: 7px 14px;
+  border-radius: 9px;
+  font-family: var(--ic-ui);
+  font-size: 0.875rem;
   font-weight: 600;
   color: var(--ic-text-2);
   background: transparent;
-  border: none;
+  border: 1px solid transparent;
   cursor: pointer;
-  transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
 }
 
 .iuh-calc-tab-btn:hover {
@@ -109,9 +86,31 @@
 }
 
 .iuh-calc-tab-btn.is-active {
-  background: var(--ic-grad);
+  background: var(--ic-accent);
   color: #ffffff;
-  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.28);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--ic-accent) 32%, transparent);
+}
+
+.iuh-calc-topbar-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--ic-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ic-accent-text);
+  background: var(--ic-accent-soft);
+  border: 1px solid color-mix(in srgb, var(--ic-accent) 28%, transparent);
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+.iuh-calc-topbar-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ic-accent);
+  box-shadow: 0 0 8px var(--ic-accent);
 }
 
 .iuh-calc-panel {
@@ -122,354 +121,264 @@
 
 .iuh-calc-panel.is-active {
   display: flex;
-  animation: iuhCalcFadeUp 180ms ease both;
+  animation: iuhCalcEnter 180ms ease both;
 }
 
-/* ---------- Thẻ chung ---------- */
+/* ---------- Bố cục 2 cột cho Tab Môn học ---------- */
+.iuh-calc-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(290px, 0.95fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.iuh-calc-side-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: sticky;
+  top: 18px;
+}
+
+/* ---------- Khung thẻ đồng bộ Tluc25 (viền sắc, thanh nhấn trên cùng) ---------- */
 .iuh-calc-card {
+  position: relative;
   background: var(--ic-surface);
   border: 1px solid var(--ic-border);
   border-radius: 16px;
   overflow: hidden;
-  box-shadow: var(--shadow-sm, 0 2px 8px rgba(15, 23, 42, 0.05));
+  box-shadow: var(--shadow-sm, 0 2px 8px rgba(0, 0, 0, 0.05));
+}
+
+.iuh-calc-card.has-accent-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--ic-accent-grad);
+}
+
+.iuh-calc-card-head {
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--ic-border);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.iuh-calc-kicker {
+  font-family: var(--ic-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ic-accent-text);
+  margin-bottom: 4px;
+}
+
+.iuh-calc-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: var(--ic-text);
+}
+
+.iuh-calc-card-title i {
+  color: var(--ic-accent-text);
+  font-size: 1.3rem;
+}
+
+.iuh-calc-card-sub {
+  margin-top: 3px;
+  font-size: 0.83rem;
+  color: var(--ic-muted);
 }
 
 .iuh-calc-card-body {
-  padding: 20px;
+  padding: 18px 20px 20px;
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
-/* ---------- Khối công thức (giống ảnh 1) ---------- */
-.iuh-calc-formula-head {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 14px 20px;
-  background: var(--ic-lavender-bg);
-  border-bottom: 1px solid var(--ic-lavender-border);
-  font-family: var(--font-ui, "Inter", sans-serif);
-  font-size: 1.02rem;
-  font-weight: 700;
-  color: var(--ic-text);
-}
-
-.iuh-calc-formula-head i {
-  font-size: 1.35rem;
-  color: var(--primary-text, #4f46e5);
-}
-
-.iuh-calc-formula-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.iuh-calc-formula-item {
-  border-radius: 12px;
-  padding: 16px;
-  border: 1px solid var(--ic-border);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.iuh-calc-formula-item.is-theory {
-  background: var(--ic-blue-bg);
-  border-color: var(--ic-blue-border);
-}
-
-.iuh-calc-formula-item.is-practice {
-  background: var(--ic-cyan-bg);
-  border-color: var(--ic-cyan-border);
-}
-
-.iuh-calc-formula-item.is-integrated {
-  background: var(--ic-green-bg);
-  border-color: var(--ic-green-border);
-}
-
-.iuh-calc-formula-tag {
-  font-family: var(--font-ui, "Inter", sans-serif);
-  font-size: 0.8rem;
-  font-weight: 800;
-  letter-spacing: 0.02em;
-  display: flex;
+/* Badge nhận diện loại học phần */
+.iuh-calc-mode-pill {
+  display: inline-flex;
   align-items: center;
   gap: 6px;
-}
-
-.iuh-calc-formula-item.is-theory .iuh-calc-formula-tag { color: var(--ic-blue-ink); }
-.iuh-calc-formula-item.is-practice .iuh-calc-formula-tag { color: var(--ic-cyan-ink); }
-.iuh-calc-formula-item.is-integrated .iuh-calc-formula-tag { color: var(--ic-green-ink); }
-
-.iuh-calc-formula-math {
-  font-family: var(--font-ui, "Inter", sans-serif);
-  font-size: 0.96rem;
-  font-weight: 600;
-  color: var(--ic-text);
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 5px;
-  line-height: 1.4;
-}
-
-.iuh-calc-weight {
-  color: var(--ic-blue-ink);
-  font-weight: 800;
-}
-
-.iuh-calc-frac {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  vertical-align: middle;
-  font-size: 0.86rem;
-  line-height: 1.25;
-}
-
-.iuh-calc-frac-num {
-  padding: 0 6px 3px;
-  border-bottom: 1.5px solid var(--ic-text-2);
-  text-align: center;
-}
-
-.iuh-calc-frac-den {
-  padding-top: 3px;
-  text-align: center;
-}
-
-.iuh-calc-formula-note {
-  font-size: 0.84rem;
-  color: var(--ic-muted);
-  line-height: 1.55;
-}
-
-.iuh-calc-alert {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 12px 15px;
-  border-radius: 11px;
-  font-size: 0.875rem;
-  line-height: 1.55;
-}
-
-.iuh-calc-alert i {
-  font-size: 1.25rem;
-  margin-top: 1px;
-  flex-shrink: 0;
-}
-
-.iuh-calc-alert.is-danger {
-  background: var(--ic-red-bg);
-  border: 1px solid var(--ic-red-border);
-  color: var(--ic-red-ink);
-}
-
-.iuh-calc-alert.is-warning {
-  background: var(--ic-yellow-bg);
-  border: 1px solid var(--ic-yellow-border);
-  color: var(--ic-yellow-ink);
-}
-
-.iuh-calc-alert.is-info {
-  background: var(--ic-blue-bg);
-  border: 1px solid var(--ic-blue-border);
-  color: var(--ic-blue-ink);
-}
-
-/* ---------- Header gradient cho khối nhập liệu (giống ảnh 2) ---------- */
-.iuh-calc-grad-head {
-  padding: 16px 20px;
-  background: var(--ic-grad);
-  color: #ffffff;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.iuh-calc-grad-title {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  font-family: var(--font-ui, "Inter", sans-serif);
-  font-size: 1.08rem;
+  padding: 5px 11px;
+  border-radius: 8px;
+  font-family: var(--ic-mono);
+  font-size: 0.74rem;
   font-weight: 700;
-  color: #ffffff;
-}
-
-.iuh-calc-grad-title i {
-  font-size: 1.35rem;
-}
-
-.iuh-calc-grad-sub {
-  margin-top: 4px;
-  font-size: 0.84rem;
-  color: rgba(255, 255, 255, 0.9);
-}
-
-.iuh-calc-mode-pill {
-  align-self: center;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.18);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  font-family: var(--font-ui, "Inter", sans-serif);
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: #ffffff;
+  color: var(--ic-accent-text);
+  background: var(--ic-accent-soft);
+  border: 1px solid color-mix(in srgb, var(--ic-accent) 30%, transparent);
   white-space: nowrap;
 }
 
-/* ---------- 4 ô thành phần chính ---------- */
-.iuh-calc-top-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-}
-
-.iuh-calc-field-box {
-  border-radius: 12px;
-  padding: 14px;
-  border: 1px solid var(--ic-border);
+/* ---------- Nhóm ô nhập liệu sạch, tương phản cao ---------- */
+.iuh-calc-section-label {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
   gap: 8px;
+  margin-bottom: 10px;
 }
 
-.iuh-calc-field-box.is-purple {
-  background: var(--ic-purple-bg);
-  border-color: var(--ic-purple-border);
-}
-
-.iuh-calc-field-box.is-blue {
-  background: var(--ic-blue-bg);
-  border-color: var(--ic-blue-border);
-}
-
-.iuh-calc-field-box.is-green {
-  background: var(--ic-green-bg);
-  border-color: var(--ic-green-border);
-}
-
-.iuh-calc-field-label {
-  font-family: var(--font-ui, "Inter", sans-serif);
-  font-size: 0.875rem;
+.iuh-calc-section-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.86rem;
   font-weight: 700;
   color: var(--ic-text);
 }
 
-.iuh-calc-field-hint {
-  font-size: 0.76rem;
-  line-height: 1.4;
-  color: var(--ic-muted);
+.iuh-calc-section-title i {
+  color: var(--ic-accent-text);
+  font-size: 1.15rem;
 }
 
-.iuh-calc-field-box.is-purple .iuh-calc-field-hint { color: var(--ic-purple-ink); }
-.iuh-calc-field-box.is-blue .iuh-calc-field-hint { color: var(--ic-blue-ink); }
-.iuh-calc-field-box.is-green .iuh-calc-field-hint { color: var(--ic-green-ink); }
+.iuh-calc-live-badge {
+  font-family: var(--ic-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--ic-subtle);
+  color: var(--ic-muted);
+  border: 1px solid var(--ic-border);
+}
+
+.iuh-calc-live-badge.has-val {
+  background: var(--ic-accent-soft);
+  color: var(--ic-accent-text);
+  border-color: color-mix(in srgb, var(--ic-accent) 30%, transparent);
+}
+
+.iuh-calc-dual-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.iuh-calc-field {
+  background: var(--ic-app);
+  border: 1px solid var(--ic-border);
+  border-radius: 12px;
+  padding: 12px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.iuh-calc-field:focus-within {
+  border-color: var(--ic-accent);
+  background: var(--ic-surface);
+}
+
+.iuh-calc-field.is-accent-left {
+  border-left: 3px solid var(--ic-accent);
+}
+
+.iuh-calc-field-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.iuh-calc-field-label {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--ic-text);
+}
+
+.iuh-calc-field-tag {
+  font-family: var(--ic-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--ic-muted);
+  text-transform: uppercase;
+}
+
+.iuh-calc-field-hint {
+  font-size: 0.74rem;
+  color: var(--ic-muted);
+  line-height: 1.35;
+}
 
 .iuh-calc-input {
   width: 100%;
-  min-height: 42px;
-  padding: 9px 12px;
-  border-radius: 10px;
-  border: 1.5px solid var(--ic-border-strong);
+  min-height: 40px;
+  padding: 8px 11px;
+  border-radius: 9px;
+  border: 1px solid var(--ic-border-strong);
   background: var(--ic-surface);
   color: var(--ic-text);
-  font-family: var(--font-ui, "Inter", sans-serif);
-  font-size: 0.95rem;
+  font-family: var(--ic-mono);
+  font-size: 0.94rem;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  transition: border-color 150ms ease, box-shadow 150ms ease;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.iuh-calc-input.is-text-input {
+  font-family: var(--ic-ui);
+  font-weight: 500;
 }
 
 .iuh-calc-input::placeholder {
   color: var(--ic-muted);
   font-weight: 400;
+  font-family: var(--ic-ui);
+  font-size: 0.84rem;
 }
 
 .iuh-calc-input:focus {
   outline: none;
-  border-color: #4f46e5;
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.16);
+  border-color: var(--ic-accent);
+  box-shadow: 0 0 0 3px var(--ic-accent-soft);
 }
 
 .iuh-calc-input.is-invalid {
-  border-color: #dc2626 !important;
-  background: var(--ic-red-bg);
-  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+  border-color: var(--ic-danger) !important;
+  background: var(--ic-danger-soft);
+  box-shadow: 0 0 0 3px var(--ic-danger-soft);
 }
 
 .iuh-calc-err-msg {
-  font-size: 0.74rem;
+  font-size: 0.73rem;
   font-weight: 600;
-  color: var(--ic-red-ink);
-  min-height: 0;
-  line-height: 1.35;
+  color: var(--ic-danger-text);
+  line-height: 1.3;
 }
 
-/* ---------- Khối Điểm thường xuyên (vàng) & Thực hành (xanh ngọc) ---------- */
-.iuh-calc-group {
-  border-radius: 12px;
-  padding: 15px 16px;
+/* ---------- Khối lưới điểm TX (9 cột) & TH (5 cột) ---------- */
+.iuh-calc-slot-panel {
+  background: var(--ic-app);
   border: 1px solid var(--ic-border);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.iuh-calc-group.is-tx {
-  background: var(--ic-yellow-bg);
-  border-color: var(--ic-yellow-border);
-}
-
-.iuh-calc-group.is-th {
-  background: var(--ic-cyan-bg);
-  border-color: var(--ic-cyan-border);
-}
-
-.iuh-calc-group-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.iuh-calc-group-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-ui, "Inter", sans-serif);
-  font-size: 0.94rem;
-  font-weight: 700;
-}
-
-.iuh-calc-group.is-tx .iuh-calc-group-title { color: var(--ic-yellow-ink); }
-.iuh-calc-group.is-th .iuh-calc-group-title { color: var(--ic-cyan-ink); }
-
-.iuh-calc-group-cap {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--ic-muted);
+  border-radius: 13px;
+  padding: 14px;
 }
 
 .iuh-calc-tx-grid {
   display: grid;
   grid-template-columns: repeat(9, minmax(0, 1fr));
-  gap: 8px;
+  gap: 7px;
 }
 
 .iuh-calc-th-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 10px;
+  gap: 9px;
 }
 
 .iuh-calc-mini-cell {
@@ -479,19 +388,110 @@
 }
 
 .iuh-calc-mini-cell label {
-  font-family: var(--font-ui, "Inter", sans-serif);
-  font-size: 0.76rem;
+  font-family: var(--ic-mono);
+  font-size: 0.72rem;
   font-weight: 700;
   text-align: center;
-  color: var(--ic-text-2);
+  color: var(--ic-muted);
 }
 
 .iuh-calc-mini-cell .iuh-calc-input {
   text-align: center;
-  padding: 8px 6px;
+  padding: 7px 4px;
+  min-height: 38px;
 }
 
-/* ---------- Nút bấm ---------- */
+/* ---------- Cột phải: Công thức & Quy chế dạng kỹ thuật ---------- */
+.iuh-calc-formula-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.iuh-calc-formula-box {
+  background: var(--ic-app);
+  border: 1px solid var(--ic-border);
+  border-left: 3px solid var(--ic-accent);
+  border-radius: 11px;
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.iuh-calc-formula-box.is-alt-2 {
+  border-left-color: var(--accent-cyan, #0891b2);
+}
+
+.iuh-calc-formula-box.is-alt-3 {
+  border-left-color: var(--ic-success);
+}
+
+.iuh-calc-formula-name {
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ic-text-2);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.iuh-calc-formula-num {
+  font-family: var(--ic-mono);
+  color: var(--ic-accent-text);
+}
+
+.iuh-calc-formula-code {
+  font-family: var(--ic-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ic-text);
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.iuh-calc-formula-code strong {
+  color: var(--ic-accent-text);
+}
+
+.iuh-calc-formula-legend {
+  font-size: 0.77rem;
+  color: var(--ic-muted);
+  line-height: 1.5;
+}
+
+.iuh-calc-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 11px 13px;
+  border-radius: 11px;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  border: 1px solid transparent;
+}
+
+.iuh-calc-alert i {
+  font-size: 1.2rem;
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+
+.iuh-calc-alert.is-danger {
+  background: var(--ic-danger-soft);
+  border-color: color-mix(in srgb, var(--ic-danger) 35%, transparent);
+  color: var(--ic-danger-text);
+}
+
+.iuh-calc-alert.is-warning {
+  background: var(--ic-warning-soft);
+  border-color: color-mix(in srgb, var(--ic-warning) 35%, transparent);
+  color: var(--ic-warning);
+}
+
+/* ---------- Nút bấm đồng bộ Tluc25 ---------- */
 .iuh-calc-actions {
   display: flex;
   align-items: center;
@@ -509,23 +509,26 @@
   min-height: 42px;
   padding: 9px 18px;
   border-radius: 10px;
-  font-family: var(--font-ui, "Inter", sans-serif);
-  font-size: 0.9rem;
+  font-family: var(--ic-ui);
+  font-size: 0.88rem;
   font-weight: 700;
   border: 1px solid transparent;
   cursor: pointer;
-  transition: transform 140ms ease, filter 150ms ease, background-color 150ms ease, border-color 150ms ease;
+  transition: transform 140ms ease, filter 150ms ease, background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
 }
 
 .iuh-calc-btn:active { transform: scale(0.98); }
 
 .iuh-calc-btn-primary {
-  background: var(--ic-grad);
+  background: var(--ic-accent);
   color: #ffffff;
-  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.25);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--ic-accent) 30%, transparent);
 }
 
-.iuh-calc-btn-primary:hover { filter: brightness(1.06); }
+.iuh-calc-btn-primary:hover {
+  background: var(--ic-accent-hover);
+  filter: brightness(1.04);
+}
 
 .iuh-calc-btn-secondary {
   background: var(--ic-surface);
@@ -533,34 +536,37 @@
   border-color: var(--ic-border-strong);
 }
 
-.iuh-calc-btn-secondary:hover { background: var(--ic-subtle); }
+.iuh-calc-btn-secondary:hover {
+  background: var(--ic-subtle);
+}
 
 .iuh-calc-btn-ghost {
-  background: var(--ic-subtle);
-  color: var(--ic-text-2);
+  background: var(--ic-accent-soft);
+  color: var(--ic-accent-text);
+  border-color: color-mix(in srgb, var(--ic-accent) 24%, transparent);
 }
 
 .iuh-calc-btn-ghost:hover {
-  background: var(--bg-hover, #e2e8f0);
-  color: var(--ic-text);
+  background: var(--ic-accent);
+  color: #ffffff;
 }
 
-/* ---------- Bảng nhiều dòng cho Học kì & Tích lũy ---------- */
+/* ---------- Bảng nhiều dòng (Học kì & Tích lũy) ---------- */
 .iuh-calc-rows {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 9px;
 }
 
 .iuh-calc-row-head {
   display: grid;
   gap: 10px;
-  padding: 0 4px;
-  font-family: var(--font-ui, "Inter", sans-serif);
-  font-size: 0.78rem;
+  padding: 0 10px;
+  font-family: var(--ic-mono);
+  font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   color: var(--ic-muted);
 }
 
@@ -572,29 +578,34 @@
   border-radius: 12px;
   background: var(--ic-app);
   border: 1px solid var(--ic-border);
+  transition: border-color 140ms ease;
+}
+
+.iuh-calc-row-item:focus-within {
+  border-color: color-mix(in srgb, var(--ic-accent) 45%, var(--ic-border));
 }
 
 .iuh-calc-row-sem {
-  grid-template-columns: 34px minmax(0, 1.5fr) 110px 140px 92px 40px;
+  grid-template-columns: 32px minmax(0, 1.6fr) 108px 138px 96px 40px;
 }
 
 .iuh-calc-row-cum {
-  grid-template-columns: 34px minmax(0, 1.5fr) 140px 120px 40px;
+  grid-template-columns: 32px minmax(0, 1.6fr) 138px 118px 40px;
 }
 
 .iuh-calc-row-idx {
-  height: 42px;
+  height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-ui, "Inter", sans-serif);
-  font-size: 0.82rem;
+  font-family: var(--ic-mono);
+  font-size: 0.78rem;
   font-weight: 700;
   color: var(--ic-muted);
 }
 
 .iuh-calc-row-preview {
-  min-height: 42px;
+  min-height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -602,29 +613,29 @@
   border-radius: 9px;
   background: var(--ic-surface);
   border: 1px solid var(--ic-border);
-  font-family: var(--font-ui, "Inter", sans-serif);
-  font-size: 0.8rem;
+  font-family: var(--ic-mono);
+  font-size: 0.78rem;
   font-weight: 700;
   color: var(--ic-muted);
   white-space: nowrap;
 }
 
 .iuh-calc-row-preview.is-pass {
-  background: var(--ic-green-bg);
-  border-color: var(--ic-green-border);
-  color: var(--ic-green-ink);
+  background: var(--ic-success-soft);
+  border-color: color-mix(in srgb, var(--ic-success) 32%, transparent);
+  color: var(--ic-success);
 }
 
 .iuh-calc-row-preview.is-fail {
-  background: var(--ic-red-bg);
-  border-color: var(--ic-red-border);
-  color: var(--ic-red-ink);
+  background: var(--ic-danger-soft);
+  border-color: color-mix(in srgb, var(--ic-danger) 32%, transparent);
+  color: var(--ic-danger-text);
 }
 
 .iuh-calc-del-row {
   width: 40px;
-  height: 42px;
-  border-radius: 10px;
+  height: 40px;
+  border-radius: 9px;
   border: 1px solid var(--ic-border);
   background: var(--ic-surface);
   color: var(--ic-muted);
@@ -632,61 +643,70 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
 }
 
 .iuh-calc-del-row:hover {
-  background: var(--ic-red-bg);
-  border-color: var(--ic-red-border);
-  color: var(--ic-red-ink);
+  background: var(--ic-danger-soft);
+  border-color: color-mix(in srgb, var(--ic-danger) 40%, transparent);
+  color: var(--ic-danger-text);
 }
 
 .iuh-calc-cell-label-mobile {
   display: none;
-  font-family: var(--font-ui, "Inter", sans-serif);
-  font-size: 0.74rem;
+  font-family: var(--ic-mono);
+  font-size: 0.7rem;
   font-weight: 700;
+  text-transform: uppercase;
   color: var(--ic-muted);
   margin-bottom: 4px;
 }
 
-/* ---------- Bảng quy đổi tham khảo ---------- */
+/* ---------- Bảng quy đổi gọn ---------- */
 .iuh-calc-ref-table-wrap {
   width: 100%;
   overflow-x: auto;
+  border: 1px solid var(--ic-border);
+  border-radius: 11px;
 }
 
 .iuh-calc-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.86rem;
+  font-size: 0.84rem;
 }
 
 .iuh-calc-table th,
 .iuh-calc-table td {
-  padding: 9px 12px;
+  padding: 8px 11px;
   text-align: left;
   border-bottom: 1px solid var(--ic-border);
 }
 
 .iuh-calc-table th {
-  font-family: var(--font-ui, "Inter", sans-serif);
-  font-size: 0.78rem;
+  font-family: var(--ic-mono);
+  font-size: 0.72rem;
   font-weight: 700;
+  text-transform: uppercase;
   color: var(--ic-muted);
   background: var(--ic-app);
 }
 
 .iuh-calc-table tr:last-child td { border-bottom: none; }
 
-/* ---------- Popup Kết quả tính điểm (giống ảnh 3) ---------- */
+.iuh-calc-mono {
+  font-family: var(--ic-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Popup Kết quả phong cách Dashboard Tluc25 ---------- */
 .iuh-calc-modal-overlay {
   position: fixed;
   inset: 0;
   z-index: 160;
-  background: rgba(15, 23, 42, 0.58);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
+  background: rgba(9, 13, 24, 0.64);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   display: none;
   align-items: center;
   justify-content: center;
@@ -698,18 +718,32 @@
 }
 
 .iuh-calc-modal {
+  position: relative;
   width: 100%;
   max-width: 560px;
   max-height: 90vh;
   max-height: 90dvh;
   background: var(--ic-surface);
-  border: 1px solid var(--ic-border);
-  border-radius: 20px;
+  border: 1px solid var(--ic-border-strong);
+  border-radius: 18px;
   overflow: hidden;
-  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+  box-shadow: var(--shadow-lg, 0 24px 60px rgba(0, 0, 0, 0.35));
   display: flex;
   flex-direction: column;
   animation: iuhCalcPop 190ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.iuh-calc-modal::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: var(--ic-accent-grad);
+  z-index: 2;
+}
+
+.iuh-calc-modal.is-fail::before {
+  background: var(--ic-danger);
 }
 
 @keyframes iuhCalcPop {
@@ -718,9 +752,8 @@
 }
 
 .iuh-calc-modal-head {
-  padding: 16px 20px;
-  background: var(--ic-grad);
-  color: #ffffff;
+  padding: 16px 20px 14px;
+  border-bottom: 1px solid var(--ic-border);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -728,217 +761,314 @@
   flex-shrink: 0;
 }
 
-.iuh-calc-modal-head.is-fail {
-  background: var(--ic-grad-fail);
-}
-
 .iuh-calc-modal-title-wrap {
   display: flex;
-  align-items: center;
-  gap: 11px;
+  flex-direction: column;
+  gap: 2px;
 }
 
-.iuh-calc-modal-icon {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.3rem;
+.iuh-calc-modal-kicker {
+  font-family: var(--ic-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ic-accent-text);
+}
+
+.iuh-calc-modal.is-fail .iuh-calc-modal-kicker {
+  color: var(--ic-danger-text);
 }
 
 .iuh-calc-modal-title {
-  font-family: var(--font-ui, "Inter", sans-serif);
-  font-size: 1.12rem;
+  font-size: 1.08rem;
   font-weight: 800;
-  color: #ffffff;
+  color: var(--ic-text);
 }
 
 .iuh-calc-modal-close {
   width: 34px;
   height: 34px;
   border-radius: 9px;
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.14);
+  color: var(--ic-muted);
+  background: var(--ic-subtle);
+  border: 1px solid var(--ic-border);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   cursor: pointer;
-  border: none;
-  transition: background-color 140ms ease;
+  transition: background-color 140ms ease, color 140ms ease;
 }
 
-.iuh-calc-modal-close:hover { background: rgba(255, 255, 255, 0.26); }
+.iuh-calc-modal-close:hover {
+  background: var(--ic-hover);
+  color: var(--ic-text);
+}
 
 .iuh-calc-modal-body {
-  padding: 22px 22px 18px;
+  padding: 20px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 16px;
 }
 
-.iuh-calc-hero-box {
-  background: var(--ic-grad);
-  color: #ffffff;
-  border-radius: 16px;
-  padding: 24px 18px;
-  text-align: center;
+/* Dashboard Scoreboard trong Popup */
+.iuh-calc-scoreboard {
+  display: grid;
+  grid-template-columns: 146px minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--ic-app);
+  border: 1px solid var(--ic-border);
+}
+
+.iuh-calc-ring-wrap {
+  position: relative;
+  width: 136px;
+  height: 136px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.iuh-calc-ring-svg {
+  width: 136px;
+  height: 136px;
+  transform: rotate(-90deg);
+}
+
+.iuh-calc-ring-track {
+  fill: none;
+  stroke: var(--ic-border-strong);
+  stroke-width: 8;
+  opacity: 0.45;
+}
+
+.iuh-calc-ring-fill {
+  fill: none;
+  stroke: var(--ic-accent);
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 420ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.iuh-calc-modal.is-fail .iuh-calc-ring-fill {
+  stroke: var(--ic-danger);
+}
+
+.iuh-calc-ring-center {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.iuh-calc-ring-val {
+  font-family: var(--ic-mono);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--ic-text);
+}
+
+.iuh-calc-ring-val.is-sm {
+  font-size: 1.55rem;
+}
+
+.iuh-calc-ring-unit {
+  font-family: var(--ic-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ic-muted);
+  margin-top: 3px;
+}
+
+.iuh-calc-score-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.iuh-calc-status-stamp {
+  display: inline-flex;
   align-items: center;
   gap: 6px;
-  box-shadow: 0 10px 24px rgba(79, 70, 229, 0.24);
-}
-
-.iuh-calc-hero-box.is-fail {
-  background: var(--ic-grad-fail);
-  box-shadow: 0 10px 24px rgba(220, 38, 38, 0.24);
-}
-
-.iuh-calc-hero-val {
-  font-family: var(--font-ui, "Inter", sans-serif);
-  font-size: clamp(2.4rem, 7vw, 3.25rem);
-  font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-  font-variant-numeric: tabular-nums;
-}
-
-.iuh-calc-hero-val.is-text {
-  font-size: clamp(1.55rem, 4.8vw, 2rem);
-}
-
-.iuh-calc-hero-lbl {
-  font-family: var(--font-ui, "Inter", sans-serif);
-  font-size: 0.94rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.92);
-}
-
-.iuh-calc-hero-meta {
-  margin-top: 4px;
+  align-self: flex-start;
+  padding: 5px 11px;
+  border-radius: 8px;
+  font-family: var(--ic-mono);
   font-size: 0.78rem;
-  padding: 4px 11px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.18);
-  color: #ffffff;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
-.iuh-calc-res-grid {
+.iuh-calc-status-stamp.is-pass {
+  background: var(--ic-success-soft);
+  color: var(--ic-success);
+  border: 1px solid color-mix(in srgb, var(--ic-success) 35%, transparent);
+}
+
+.iuh-calc-status-stamp.is-fail {
+  background: var(--ic-danger-soft);
+  color: var(--ic-danger-text);
+  border: 1px solid color-mix(in srgb, var(--ic-danger) 35%, transparent);
+}
+
+.iuh-calc-score-headline {
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--ic-text);
+}
+
+.iuh-calc-score-sub {
+  font-size: 0.84rem;
+  color: var(--ic-muted);
+  line-height: 1.45;
+}
+
+.iuh-calc-metric-row {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.iuh-calc-res-grid.is-two {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
 }
 
-.iuh-calc-res-tile {
-  border-radius: 13px;
-  padding: 15px 10px;
-  text-align: center;
+.iuh-calc-metric-box {
+  background: var(--ic-surface);
   border: 1px solid var(--ic-border);
+  border-radius: 10px;
+  padding: 9px 11px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
+  gap: 2px;
 }
 
-.iuh-calc-res-tile.is-green {
-  background: var(--ic-green-bg);
-  border-color: var(--ic-green-border);
-  color: var(--ic-green-ink);
+.iuh-calc-metric-k {
+  font-family: var(--ic-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ic-muted);
 }
 
-.iuh-calc-res-tile.is-purple {
-  background: var(--ic-purple-bg);
-  border-color: var(--ic-purple-border);
-  color: var(--ic-purple-ink);
-}
-
-.iuh-calc-res-tile.is-blue {
-  background: var(--ic-blue-bg);
-  border-color: var(--ic-blue-border);
-  color: var(--ic-blue-ink);
-}
-
-.iuh-calc-res-tile.is-red {
-  background: var(--ic-red-bg);
-  border-color: var(--ic-red-border);
-  color: var(--ic-red-ink);
-}
-
-.iuh-calc-res-big {
-  font-family: var(--font-ui, "Inter", sans-serif);
-  font-size: 1.38rem;
+.iuh-calc-metric-v {
+  font-family: var(--ic-mono);
+  font-size: 1.1rem;
   font-weight: 800;
-  line-height: 1.2;
-  font-variant-numeric: tabular-nums;
+  color: var(--ic-accent-text);
 }
 
-.iuh-calc-res-big.is-sm { font-size: 1.04rem; }
-
-.iuh-calc-res-sub {
-  font-family: var(--font-ui, "Inter", sans-serif);
-  font-size: 0.78rem;
-  font-weight: 600;
-  opacity: 0.92;
+.iuh-calc-modal.is-fail .iuh-calc-metric-v.is-grade {
+  color: var(--ic-danger-text);
 }
 
-.iuh-calc-modal-foot {
-  padding: 12px 22px 18px;
+.iuh-calc-chips {
   display: flex;
-  justify-content: center;
-  flex-shrink: 0;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
-.iuh-calc-modal-foot .iuh-calc-btn {
-  min-width: 120px;
+.iuh-calc-chip {
+  font-family: var(--ic-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--ic-subtle);
+  color: var(--ic-text-2);
+  border: 1px solid var(--ic-border);
 }
 
 .iuh-calc-badge-inline {
   display: inline-block;
   padding: 2px 8px;
-  border-radius: 999px;
-  font-family: var(--font-ui, "Inter", sans-serif);
-  font-size: 0.76rem;
+  border-radius: 6px;
+  font-family: var(--ic-mono);
+  font-size: 0.75rem;
   font-weight: 700;
 }
 
 .iuh-calc-badge-inline.is-pass {
-  background: var(--ic-green-bg);
-  color: var(--ic-green-ink);
+  background: var(--ic-success-soft);
+  color: var(--ic-success);
 }
 
 .iuh-calc-badge-inline.is-fail {
-  background: var(--ic-red-bg);
-  color: var(--ic-red-ink);
+  background: var(--ic-danger-soft);
+  color: var(--ic-danger-text);
 }
 
-/* ---------- Responsive (Mobile & Tablet) ---------- */
-@media (max-width: 960px) {
-  .iuh-calc-formula-grid { grid-template-columns: 1fr; }
-  .iuh-calc-top-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .iuh-calc-tx-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.iuh-calc-modal-foot {
+  padding: 12px 20px 16px;
+  border-top: 1px solid var(--ic-border);
+  background: var(--ic-app);
+  display: flex;
+  justify-content: flex-end;
+  flex-shrink: 0;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1020px) {
+  .iuh-calc-split {
+    grid-template-columns: 1fr;
+  }
+  .iuh-calc-side-stack {
+    position: static;
+  }
+  .iuh-calc-tx-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 640px) {
-  .iuh-calc-tabs { gap: 4px; }
-  .iuh-calc-tab-btn { font-size: 0.82rem; padding: 8px 6px; gap: 5px; }
-  .iuh-calc-card-body { padding: 14px; }
-  .iuh-calc-top-grid { grid-template-columns: 1fr; }
-  .iuh-calc-tx-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .iuh-calc-th-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .iuh-calc-res-grid { grid-template-columns: 1fr; }
-  .iuh-calc-res-grid.is-two { grid-template-columns: 1fr; }
-  .iuh-calc-actions { justify-content: stretch; }
-  .iuh-calc-actions .iuh-calc-btn { flex: 1; }
+  .iuh-calc-tabs {
+    width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .iuh-calc-tab-btn {
+    padding: 7px 6px;
+    font-size: 0.8rem;
+    gap: 5px;
+  }
+  .iuh-calc-topbar-meta {
+    display: none;
+  }
+  .iuh-calc-card-head,
+  .iuh-calc-card-body {
+    padding: 14px;
+  }
+  .iuh-calc-dual-grid {
+    grid-template-columns: 1fr;
+  }
+  .iuh-calc-tx-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .iuh-calc-th-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .iuh-calc-scoreboard {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .iuh-calc-status-stamp {
+    align-self: center;
+  }
+  .iuh-calc-actions {
+    justify-content: stretch;
+  }
+  .iuh-calc-actions .iuh-calc-btn {
+    flex: 1;
+  }
 
   .iuh-calc-row-head { display: none; }
   .iuh-calc-row-sem,
