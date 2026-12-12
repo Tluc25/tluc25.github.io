@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kiểm thử — Tính điểm IUH (Tluc25)</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 860px;
+      margin: 28px auto;
+      padding: 0 16px 48px;
+      background: #f8fafc;
+      color: #0f172a;
+      line-height: 1.5;
+    }
+    h1 { font-size: 1.45rem; margin-bottom: 6px; }
+    .summary {
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      margin: 14px 0 18px;
+    }
+    .summary.ok { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .summary.fail { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    li {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.92rem;
+    }
+    .badge { font-weight: 700; flex-shrink: 0; }
+    .pass { color: #047857; }
+    .err { color: #dc2626; }
+  </style>
+</head>
+<body>
+  <h1>Bộ kiểm thử tự động — Tính điểm IUH</h1>
+  <div id="summary" class="summary">Đang chạy kiểm thử...</div>
+  <ul id="results"></ul>
+
+  <script src="js/iuh-calc-core.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const C = window.IUHCalcCore;
+      const results = [];
+
+      function assertEq(actual, expected, label) {
+        const ok = actual === expected;
+        console.assert(ok, label + ' | Kỳ vọng: ' + expected + ', Thực tế: ' + actual);
+        results.push({ ok: ok, label: label, detail: ok ? String(actual) : ('Kỳ vọng ' + expected + ', nhận ' + actual) });
+      }
+
+      function assertTrue(cond, label) {
+        const ok = Boolean(cond);
+        console.assert(ok, label);
+        results.push({ ok: ok, label: label, detail: ok ? 'OK' : 'FAILED' });
+      }
+
+      // 1. Lý thuyết đậu — khớp ảnh mẫu: ĐTK 8.6 -> 3.8 -> Giỏi (A) -> Đạt
+      const t1 = C.calculateCourse({
+        txList: ['8', '9'], // TBtx = 8.5
+        gk: '8',            // 0.3 * 8 = 2.4
+        ck: '9',            // 0.5 * 9 = 4.5 -> tổng = 1.7 + 2.4 + 4.5 = 8.6
+        thList: []
+      });
+      assertTrue(t1.ok && t1.courseType === 'theory', '1. Lý thuyết đậu: nhận diện đúng loại theory');
+      assertEq(t1.dtk, 8.6, '1a. Lý thuyết đậu: ĐTK = 8.6');
+      assertEq(t1.gpa4, 3.8, '1b. Lý thuyết đậu: Thang 4 = 3.8');
+      assertEq(t1.displayRank, 'Giỏi (A)', '1c. Lý thuyết đậu: Xếp loại = Giỏi (A)');
+      assertEq(t1.passed, true, '1d. Lý thuyết đậu: trạng thái Đạt');
+
+      // 2. Rớt vì CK < 3.0 dù ĐTK >= 4.0
+      const t2 = C.calculateCourse({
+        txList: ['9', '9'],
+        gk: '9',
+        ck: '2.5',
+        thList: []
+      });
+      assertEq(t2.dtk, 5.8, '2a. Rớt do CK < 3: ĐTK vẫn tính ra 5.8');
+      assertEq(t2.passed, false, '2b. Rớt do CK < 3: passed = false');
+      assertEq(t2.letter, 'F', '2c. Rớt do CK < 3: điểm chữ F');
+      assertEq(t2.gpa4, 0.0, '2d. Rớt do CK < 3: thang 4 = 0');
+      assertTrue(t2.failReasons.some(function (r) { return r.indexOf('cuối kì') !== -1; }), '2e. Rớt do CK < 3: ghi rõ lý do CK');
+
+      // 3. Rớt vì GK = 0 dù ĐTK >= 4.0 và CK >= 3.0
+      const t3 = C.calculateCourse({
+        txList: ['9'],
+        gk: '0',
+        ck: '8',
+        thList: []
+      });
+      assertEq(t3.passed, false, '3a. Rớt do GK = 0: passed = false');
+      assertEq(t3.letter, 'F', '3b. Rớt do GK = 0: điểm chữ F');
+      assertEq(t3.gpa4, 0.0, '3c. Rớt do GK = 0: thang 4 = 0');
+      assertTrue(t3.failReasons.some(function (r) { return r.indexOf('giữa kì') !== -1; }), '3d. Rớt do GK = 0: ghi rõ lý do GK');
+
+      // 4. Học phần thực hành thuần (chấp nhận dấu phẩy ",")
+      const t4 = C.calculateCourse({
+        txList: [],
+        gk: '',
+        ck: '',
+        thList: ['8,0', '8,5', '9,0']
+      });
+      assertEq(t4.courseType, 'practice', '4a. Thực hành: nhận diện đúng practice');
+      assertEq(t4.dtk, 8.5, '4b. Thực hành: ĐTK = 8.5');
+      assertEq(t4.displayRank, 'Giỏi (A)', '4c. Thực hành: Giỏi (A)');
+      assertEq(t4.passed, true, '4d. Thực hành: Đạt');
+
+      // 5. Học phần tích hợp (2 TC LT + 1 TC TH)
+      // ĐLT = 0.2*8 + 0.3*7 + 0.5*8 = 7.7; ĐTH = 9.0 -> ĐTK = (7.7*2 + 9*1)/3 = 8.1333 -> 8.1
+      const t5 = C.calculateCourse({
+        tcLT: '2',
+        tcTH: '1',
+        txList: ['8'],
+        gk: '7',
+        ck: '8',
+        thList: ['9', '9']
+      });
+      assertEq(t5.courseType, 'integrated', '5a. Tích hợp (2+1): nhận diện đúng integrated');
+      assertEq(t5.dtk, 8.1, '5b. Tích hợp (2+1): ĐTK = 8.1');
+      assertEq(t5.gpa4, 3.5, '5c. Tích hợp (2+1): thang 4 = 3.5');
+      assertEq(t5.displayRank, 'Khá giỏi (B+)', '5d. Tích hợp (2+1): Khá giỏi (B+)');
+
+      // 5b. Tích hợp thiếu số tín chỉ -> báo lỗi rõ ràng
+      const t5Missing = C.calculateCourse({
+        tcLT: '',
+        tcTH: '1',
+        txList: ['8'],
+        gk: '7',
+        ck: '8',
+        thList: ['9']
+      });
+      assertEq(t5Missing.ok, false, '5e. Tích hợp thiếu TC LT: trả về lỗi');
+      assertTrue(Boolean(t5Missing.fieldErrors.tcLT), '5f. Tích hợp thiếu TC LT: gắn lỗi đúng ô tcLT');
+
+      // 5c. Tích hợp có ĐTH < 3.0 -> có cảnh báo
+      const t5Warn = C.calculateCourse({
+        tcLT: '2',
+        tcTH: '1',
+        txList: ['8'],
+        gk: '8',
+        ck: '8',
+        thList: ['2.5']
+      });
+      assertTrue(t5Warn.warnings.length > 0, '5g. Tích hợp ĐTH < 3.0: hiện cảnh báo');
+
+      // 6. Ô CK trống — tính CK tối thiểu (trường hợp đậu được)
+      // (4.0 - 0.2*5 - 0.3*4) / 0.5 = 3.6
+      const t6 = C.calculateCourse({
+        txList: ['5'],
+        gk: '4',
+        ck: '',
+        thList: []
+      });
+      assertEq(t6.mode, 'min_ck', '6a. CK trống (Lý thuyết): kích hoạt mode min_ck');
+      assertEq(t6.minCK, 3.6, '6b. CK trống (Lý thuyết): CK tối thiểu = 3.6');
+      assertEq(t6.impossible, false, '6c. CK trống (Lý thuyết): có thể đậu');
+      assertEq(t6.targets.length, 5, '6d. CK trống: đủ 5 mức mục tiêu C, B, B+, A, A+');
+
+      // 6e. Ô CK trống — trường hợp không thể đậu (tích hợp có ĐTH = 0, TCLT=1, TCTH=2)
+      const t6Fail = C.calculateCourse({
+        tcLT: '1',
+        tcTH: '2',
+        txList: ['1'],
+        gk: '1',
+        ck: '',
+        thList: ['0']
+      });
+      assertEq(t6Fail.mode, 'min_ck', '6e. CK trống (không thể đậu): mode min_ck');
+      assertEq(t6Fail.impossible, true, '6f. CK trống (không thể đậu): impossible = true');
+
+      // 7. GPA học kì (có cả môn rớt F vẫn tính vào mẫu số)
+      // (8.6*3 + 7.0*3 + 3.5*2) / 8 = 53.8 / 8 = 6.725 -> 6.73
+      // Hệ 4: (3.8*3 + 3.0*3 + 0*2) / 8 = 20.4 / 8 = 2.55
+      const t7 = C.calculateSemesterGPA([
+        { name: 'Toán cao cấp 1', credits: '3', score10: '8.6' },
+        { name: 'Triết học', credits: '3', score10: '7.0' },
+        { name: 'Môn rớt', credits: '2', score10: '3.5' }
+      ]);
+      assertEq(t7.ok, true, '7a. GPA học kì: tính thành công');
+      assertEq(t7.gpa10, 6.73, '7b. GPA học kì thang 10 = 6.73');
+      assertEq(t7.gpa4, 2.55, '7c. GPA học kì thang 4 = 2.55');
+      assertEq(t7.totalCredits, 8, '7d. GPA học kì tổng tín chỉ = 8');
+
+      // 8. GPA tích lũy
+      // (8.2*15 + 8.8*15) / 30 = 8.50 -> thang 4 = 3.80 -> Xuất sắc
+      const t8 = C.calculateCumulativeGPA([
+        { name: 'HK1', gpa10: '8.2', credits: '15' },
+        { name: 'HK2', gpa10: '8.8', credits: '15' }
+      ]);
+      assertEq(t8.ok, true, '8a. GPA tích lũy: tính thành công');
+      assertEq(t8.gpa10, 8.5, '8b. GPA tích lũy thang 10 = 8.50');
+      assertEq(t8.gpa4, 3.8, '8c. GPA tích lũy thang 4 = 3.80');
+      assertEq(t8.totalCredits, 30, '8d. GPA tích lũy tổng tín chỉ = 30');
+      assertEq(t8.rank, 'Xuất sắc', '8e. GPA tích lũy xếp loại Xuất sắc');
+
+      // 9. Nhập sai định dạng & vượt khoảng
+      const t9a = C.calculateCourse({ txList: ['abc'], gk: '7', ck: '8', thList: [] });
+      assertEq(t9a.ok, false, '9a. Sai định dạng chữ "abc": báo lỗi');
+      const t9b = C.calculateCourse({ txList: ['10.5'], gk: '7', ck: '8', thList: [] });
+      assertEq(t9b.ok, false, '9b. Điểm > 10 ("10.5"): báo lỗi');
+      const t9c = C.calculateCourse({ txList: ['-1'], gk: '7', ck: '8', thList: [] });
+      assertEq(t9c.ok, false, '9c. Điểm âm ("-1"): báo lỗi');
+
+      // 10. Kiểm tra các mốc biên bảng quy đổi (8.5, 8.9, 5.5, 5.9, 6.0, 3.9, 4.0)
+      const boundaries = [
+        [9.0, 'A+', 4.0],
+        [8.9, 'A',  3.8],
+        [8.5, 'A',  3.8],
+        [8.4, 'B+', 3.5],
+        [6.0, 'C+', 2.5],
+        [5.9, 'C',  2.0],
+        [5.5, 'C',  2.0],
+        [4.0, 'D',  1.0],
+        [3.9, 'F',  0.0]
+      ];
+      boundaries.forEach(function (b) {
+        const g = C.convertScore10ToGrade(b[0]);
+        assertEq(g.letter + '/' + g.gpa4, b[1] + '/' + b[2], '10. Mốc biên ' + b[0].toFixed(1) + ' -> ' + b[1] + ' (' + b[2] + ')');
+      });
+
+      // 11. Kiểm tra cờ cấu hình ROUND_COMPONENTS_TO_HALF = true
+      assertEq(C.roundToHalf(7.24), 7.0, '11a. Làm tròn bước 0.5: 7.24 -> 7.0');
+      assertEq(C.roundToHalf(7.25), 7.5, '11b. Làm tròn bước 0.5: 7.25 -> 7.5');
+      assertEq(C.roundToHalf(7.74), 7.5, '11c. Làm tròn bước 0.5: 7.74 -> 7.5');
+      assertEq(C.roundToHalf(7.75), 8.0, '11d. Làm tròn bước 0.5: 7.75 -> 8.0');
+
+      const passedCount = results.filter(function (r) { return r.ok; }).length;
+      const sumEl = document.getElementById('summary');
+      const allPass = passedCount === results.length;
+      sumEl.className = 'summary ' + (allPass ? 'ok' : 'fail');
+      sumEl.textContent = (allPass ? '✓ Tất cả kiểm thử đều ĐẠT: ' : '✗ Có kiểm thử thất bại: ') + passedCount + '/' + results.length;
+
+      document.getElementById('results').innerHTML = results.map(function (r) {
+        return '<li><span>' + r.label + '</span><span class="badge ' + (r.ok ? 'pass' : 'err') + '">' + (r.ok ? 'PASS' : 'FAIL') + ' (' + r.detail + ')</span></li>';
+      }).join('');
+    })();
+  </script>
+</body>
+</html>
